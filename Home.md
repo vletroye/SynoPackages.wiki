@@ -1,4 +1,4 @@
-This is a list of "Package Folder" that I have created for my own purpose:
+This is a list of "Package Folders" that I have created for my own purpose:
 * either by modifying existing Synology Packages (Ex.: 'MODS SSPKS' which is a modification of [Julien Del-Piccolo](http://www.jdel.org/)'s [Simple SPK Server](https://github.com/jdel/sspks/))
 * or by creating my own Packages (Ex.: 'MODS Package Manager'which is a package to help in moving packages from a volume to another)
 
