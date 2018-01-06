@@ -28,30 +28,30 @@ However, I did add an installation json WIZARD UI to display a notification duri
 
 Here is the complete installation json WIZARD UI:
 
-[
-  {
-    "step_title": "Installation Warning",
-    "invalid_next_disabled": true,
-    "items": [
-      {
-        "type": "multiselect",
-        "desc": "This package contains icons to open various URLs. Some URLs are opened in an iframe. If you want to test them, you must disable the option 'Improve security with HTTP Content Security Policy (CSP) header' via your DSM's Control Panel > Security.",
-        "subitems": [
-          {
-            "invalidText": "Please select the 'Understood' checkbox...",
-            "validator": {
-              "fn": "{return arguments[0];}",
-              "allowBlank": false
-            },
-            "key": "warning",
-            "defaultValue": "false",
-            "desc": "Understood"
-          }
-        ]
-      }
-    ]
-  }
-]
+`[`
+  `{`
+    `"step_title": "Installation Warning",`
+    `"invalid_next_disabled": true,`
+    `"items": [`
+      `{`
+        `"type": "multiselect",`
+        `"desc": "This package contains icons to open various URLs. Some URLs are opened in an iframe. If you want to test them, you must disable the option 'Improve security with HTTP Content Security Policy (CSP) header' via your DSM's Control Panel > Security.",`
+        `"subitems": [`
+          `{`
+            `"invalidText": "Please select the 'Understood' checkbox...",`
+            `"validator": {`
+              `"fn": "{return arguments[0];}",`
+              `"allowBlank": false`
+            `},`
+            `"key": "warning",`
+            `"defaultValue": "false",`
+            `"desc": "Understood"`
+          `}`
+        `]`
+      `}`
+    `]`
+  `}`
+`]`
 
 # Illustration
 
