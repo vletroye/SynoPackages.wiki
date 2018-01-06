@@ -11,6 +11,8 @@ Finally, the package can display **forward and reverse dependencies**, which is 
 * reverse-dependencies on a package X are packages depending on X.
 * forward-dependencies on a package X are packages on which A depends.
 
+NB: The 'Reset' button can be used to reset the current selection in the UI. It does not trigger any action on Synology.
+
 **Use this package at your own risk !**
 
 # Notice
