@@ -1,7 +1,7 @@
 # Description
 
-This is a Basic Package created with 'Mods Packager' for Synology. 
-It illustrates how to add shortcuts in DSM to simply open URLs like http://www.google.be 
+This is a Basic Package for Synology created with '[Mods Packager](https://github.com/vletroye/Mods)'.
+It illustrates how to add shortcuts in DSM to simply open URLs.
 
 It contains three icons:
 * BeatificaBytes ext!: it opens my blog in a new browser window (SPK's type=url)
