@@ -17,7 +17,7 @@ It contains three icons:
 
 # Making of
 
-There is no special script used to install/upgrade/remove this package.
+There is no special script used to start-stop/install/upgrade/remove this package.
 
 However, I did add an installation json WIZARD UI to display a notification during the setup. It's a simple Step(0) where you can read some text(1) and have to tick a checkbox(2) in order to proceed with the installation(3)
 
