@@ -29,3 +29,7 @@ To be documented here:
 ![Php Server Monitor on DSM 6.x](https://i.imgur.com/tDQYsYR.png)
 
 ![Php Server Monitor status](https://i.imgur.com/SXttNEa.png)
+
+![Php Server Monitor Wizard db admin](https://i.imgur.com/cHP2ZbS.png)
+
+![Php Server Monitor Wizard db owner](https://i.imgur.com/iqb9cXX.png)
