@@ -72,6 +72,6 @@ echo "<meta http-equiv='refresh' content='0; url=https://".$_SERVER['SERVER_NAME
 
 # Illustration
 
-![Gate One in DSM 6.x](https://i.imgur.com/Gh5vUuH.png)
+![Gate One on DSM 6.x](https://i.imgur.com/Gh5vUuH.png)
 
 ![Gate One executing shell commands](https://i.imgur.com/Yd8OZrt.png)
