@@ -12,6 +12,10 @@ It contains one WebApp's:
 
 I am waiting on some help to solve the issue with the htaccess. I did post my help request [https://serverfault.com/questions/892033/how-to-use-htaccess-in-a-non-open-basedir-path-of-synology-dsm-6-1](here).
 
+**I found that htaccess is simply not working anymore as the default webserver used by DSM is now nginx. And nginw does not support htaccess :(**
+
+I am trying to figure out how to use my own nginx's .conf file ti rewrite the urls or support running php in their own "root folder"...
+
 # Making of
 
 # Illustration
