@@ -10,7 +10,7 @@ It contains one WebApp's:
 
 # Notice
 
-I am waiting on some help to solve the issue with the htaccess : https://serverfault.com/questions/892033/how-to-use-htaccess-in-a-non-open-basedir-path-of-synology-dsm-6-1
+I am waiting on some help to solve the issue with the htaccess. I did post my help request [https://serverfault.com/questions/892033/how-to-use-htaccess-in-a-non-open-basedir-path-of-synology-dsm-6-1](here).
 
 # Making of
 
