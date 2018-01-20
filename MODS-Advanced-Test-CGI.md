@@ -12,7 +12,7 @@ It contains one WebApp's:
 
 **I found that htaccess is simply not working anymore on DSM 6.x as the default webserver is now nginx. And nginx does not support htaccess :(**
 
-I am trying to figure out how to use my own nginx's .conf file ti rewrite the urls or support running php in their own "root folder"...
+So, I wil now try to figure out how to use my own nginx's .conf file to rewrite the urls or to support running php pages in their own "root folder"...
 
 # Making of
 
