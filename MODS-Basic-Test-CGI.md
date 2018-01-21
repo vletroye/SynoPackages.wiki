@@ -6,7 +6,7 @@ It illustrates how to add run a php page to be displayed in a DMS'iFrame **witho
 It's based on a post of [Rob Van Aarle](http://www.robvanaarle.com/blog/2014/08/embedded-php-app-without-dependencies-for-synology-nas/): the idea is to use php-cgi to execute the php page instead of php-fpm. 
 
 It contains one url:
-* Hello World CGI: this is a call to the helloworld.cgi script which executes the helloworld.php page. That's the basics of Rob's idea. It works fine on DSM 6.1
+* Basic CGI Hello World: this is a call to a helloworld.cgi script which executes a helloworld.php page. That's the basics of Rob's idea. It works fine on DSM 6.1, i.e. with nginx !
 
 # Notice
 
@@ -14,28 +14,30 @@ Rob has a most advanced idea: to redirect calls to any php page to a single cent
 
 # Making of
 
-The package is contains one "WebApp" item pointing at the script helloworld.cgi here under
+This package contains one "WebApp" item pointing at the script helloworld.cgi here under
 
 ```bash
 #!/bin/sh
+LOG=/var/log/MODS_BasicTestCGI
+echo `date` "helloworld.cgi has been called" >> $LOG
 
 # Set redirect_status to 1 to get php cgi working.
 REDIRECT_STATUS=1 export REDIRECT_STATUS
 
-# Strip web base from SCRIPT_URL, concat it to parent directory
-# and apply realpath to construct absolute path to requested script.
+# Define the name of the php page to be executed
 SCRIPT_FILENAME=$(pwd)/helloworld.php export SCRIPT_FILENAME
-echo `date` $SCRIPT_FILENAME >> /var/log/MODS_BasciTestCGI
-echo `date` "helloworld.cgi called" >> /var/log/MODS_BasciTestCGI
+echo `date` "it will execute" $SCRIPT_FILENAME >> $LOG
+
 /usr/local/bin/php56-cgi -d open_basedir=none $SCRIPT_FILENAME 2>&1
 ```
 
-This cgi script is logging each call to itself in a log file and execute next the page helloworld.php.
+As you can see, this cgi script is logging each call to itself in a log file and execute next the page helloworld.php located next to it.
 
-In order to give access to the log file, the package also includes a custom start-stop-script 
+In order to give access to the log file, the package includes a custom start-stop-script. So, you can click on "View Log" when opening the package in DSM's Package Center.
 
 ```bash
 #!/bin/sh
+LOG=/var/log/MODS_BasicTestCGI
 case $1 in
   start)
     exit 0
@@ -47,10 +49,20 @@ case $1 in
     exit 0
     ;;
   log)
-    echo /var/log/MODS_BasciTestCGI
+    echo $LOG
     exit 0
     ;;
 esac
+exit 0
+```
+
+And finally, in the post installation script, one grant write access on the log file for "others" so php-cgi can also log into it when it executes the php page.
+
+```bash
+#!/bin/sh
+LOG=/var/log/MODS_BasicTestCGI
+echo `date` "Granting access on log file for the webserver" >> $LOG
+chmod o+w $LOG
 exit 0
 ```
 
