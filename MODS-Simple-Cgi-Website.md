@@ -10,7 +10,9 @@ It contains 1 item:
 
 # Notice
 
-The website menu contains an entry anmed "Test". It can be used to display a page where you can test both "Get" (via en hyperlink) and "Post" (via a form). Fill the 3 fields A, B and C in the form and submit those values (it's using a Post). The page will be refreshed and the posted values will appear as parameters in the Query String of the hyperlink. Click that hyperlink to reload the page (it's using a Get). The values of the Query String are now used to populate the fields of the form. You can now loop ;)
+The website menu contains an entry named "Test". It can be used to display a page where you can test both "Get" (via en hyperlink) and "Post" (via a form). Fill the 3 fields A, B and C in the form and submit those values (it's using a Post). The page will be refreshed and the posted values will appear as parameters in the Query String of the hyperlink. Click that hyperlink to reload the page (it's using a Get). The values of the Query String are now used to populate the fields of the form. You can now loop ;)
+
+Use of Post and Get parameters was not illustrated in the package "MODS Advanced Test CGI"
 
 # Making of
 
