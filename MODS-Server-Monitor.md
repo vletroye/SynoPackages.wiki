@@ -8,21 +8,22 @@ Php Server Monitor can be opened in a DSM iFrame (by default) or in a new window
 
 # Notice
 
-In order to work on Synology, outside the standard root web folder (i.e: in the folder /var/packages/<...>/target), I had to patch the function 'psm_build_url' in the file src\includes\functions.inc.php. 
+In order to work on Synology, outside the standard root web folder (i.e: in the folder /var/packages/<...>/target), I had to patch the function 'psm_build_url' in the file src\includes\functions.inc.php.
 
 Replace
 > $url = rtrim($url, '/');
 by
 > $url = rtrim($url, '/') . '/index.php';
 
-Indeed, Php Server Monitor is using a path without the page name 'index.php' (Ex.= http://<YourSynology>/webman/3rdparty/MODS_ServerMonitor/?&mod=server_status). This cannot work as there php is no using any default page outside the root web folder. I couldn't use an htaccess either as that also is not working outside the root web folder.
+Indeed, Php Server Monitor is using a path without the page name 'index.php' (Ex.= http://<YourSynology>/webman/3rdparty/MODS_ServerMonitor/?&mod=server_status). This cannot work as there php is no using any default page outside the root web folder. I couldn't use an htaccess either as it is not supported anymore on Synology since recent DSM versions are using nginx.
+
+Also, to not depend on the package Init_3rdparty usually required to run php pages outside the default web root, I am using the technique described [here](https://github.com/vletroye/SynoPackages/wiki/MODS-Advanced-Test-CGI).
 
 # Making of
 
 To be documented here: 
 * the installation and uninstallation wizards.
 * the post installation script, post upgrade script and pre uninstallation script.
-
 
 # Illustration
 
