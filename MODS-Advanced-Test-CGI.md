@@ -1,7 +1,7 @@
 # Description
 
 This is a Package for Synology created with '[Mods Packager](https://github.com/vletroye/Mods)'.
-It illustrates how to display a web application, based on php pages, in a DMS'iFrame **without any dependency on the Package Init_3rdparty**.
+It illustrates how to display a web application, based on php pages, in a DMS'iFrame **without any dependency on the Package Init_3rdparty**. (One difference is that Init_3rdparty runs the php scripts as root while here they are run as http).
 
 It's based on a post of [Rob Van Aarle](http://www.robvanaarle.com/blog/2014/08/embedded-php-app-without-dependencies-for-synology-nas/): the idea is to use php-cgi to execute all php page instead of php-fpm. For that purpose, Rob wrote a central cgi (a bash script) that handle all requests for any php page in the same folder. Redirecting all requests for php pages to that central cgi is made with an .htaccess file. The cgi script retrieves the name of the requested pages and executes them with php-cgi.
 
