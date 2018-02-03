@@ -1,7 +1,7 @@
 # Description
 
 This is a Package for Synology created with '[Mods Packager](https://github.com/vletroye/Mods)'.
-It displays a simple php website in a DMS' iFrame **without any dependency on the Package Init_3rdparty**.
+It displays a simple php website in a DMS' iFrame **without any dependency on the Package Init_3rdparty**. (One difference is that Init_3rdparty runs the php scripts as root while here they are run as http).
 
 It's based on a post of [Rob Van Aarle](http://www.robvanaarle.com/blog/2014/08/embedded-php-app-without-dependencies-for-synology-nas/) explained in details [here](https://github.com/vletroye/SynoPackages/wiki/MODS-Advanced-Test-CGI)
 
