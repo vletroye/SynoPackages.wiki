@@ -24,4 +24,4 @@ All explanations are give [here](https://github.com/vletroye/SynoPackages/wiki/M
 
 # Illustration
 
-![Simple php website run with a cgi script](https://i.imgur.com/kqQO3Hn.png)
+![Simple php website run with a cgi script](https://i.imgur.com/jUz2tlb.png)
