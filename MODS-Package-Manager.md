@@ -21,7 +21,7 @@ NB: The 'Reset' button can be used to reset the current selection in the UI. It 
 
 * This package will restart apache-sys and apache-web
 
-* An alternative to using the Package Int_3rdparty would be to apply [Rob Van Aarle's trick](http://www.robvanaarle.com/blog/2014/08/embedded-php-app-without-dependencies-for-synology-nas/).
+* An alternative to using the Package Int_3rdparty would be to apply [Rob Van Aarle's trick](http://www.robvanaarle.com/blog/2014/08/embedded-php-app-without-dependencies-for-synology-nas/). But in this case, it would run as http instead of being run as root. Unfortunately, commands like 'synoservice' and 'synoservicectl', used by this package, may only be run as root...
 
 * Erasing a Package can take time. If you still see it the Package Manager after clicking on 'Erase', possibly click on 'refresh'...
 
