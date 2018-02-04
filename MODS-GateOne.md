@@ -9,7 +9,7 @@ The official Package of Gate One doesn't work anymore with DSM 6 as you can read
 The fix is provided by [Arnoxit](https://github.com/arnoxit) and [Daniele Segato](https://github.com/danielesegato)
 See [Here](https://github.com/liftoff/GateOne/issues/588) and [Here](https://github.com/SynoCommunity/spksrc/issues/2340).
 
-Embedding Gate One in a DSM iFrame doesn't work out of the box. I had to open a page which does a redirection to the administration url.
+Embedding Gate One in a DSM iFrame doesn't work out of the box. I had to open a page which does a redirection to the administration url. If it does not run successfully the first time you open it windowed, use the context menu "Open in new window" and log in. Later, opening it windowed should work (I still don't know why this happened to me).
 
 # Making of
 
