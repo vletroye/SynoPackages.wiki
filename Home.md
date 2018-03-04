@@ -1,6 +1,6 @@
 This is a list of "Package Folders" that I have created for my own purpose:
 * either by modifying existing Synology Packages (Ex.: 'MODS SSPKS' which is a modification of [Julien Del-Piccolo](http://www.jdel.org/)'s [Simple SPK Server](https://github.com/jdel/sspks/))
-* or by creating my own Packages (Ex.: 'MODS Package Manager'which is a package to help in moving packages from a volume to another)
+* or by creating my own Packages (Ex.: 'MODS Package Manager' which is a package to help in moving packages from a volume to another)
 
 Those 'Package Folders' that can be opened with "[Mods Packager](https://github.com/vletroye/Mods)" in order to build SPK files (Synology Packages). Briefly said: run "[Mods Packager](https://github.com/vletroye/Mods)" and open any of those folders, either by using the menu File > Open or by drag&dropping the folder onto Mods Packager's Main UI.
 
