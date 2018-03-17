@@ -25,24 +25,32 @@ I wanted to script the creation of the database required to install php Server M
 
 ## Creation of the WIZARDUI 
 
-Step 1: with title 'Database Information' is used to collect information to create the database. This screen has 3 items (each one with a description and one or several fields. Reminder: all fields in the same item must have the same type).
-* item 1 is of type 'textfield' and contains 2 subitems (I.e.: 2 text field to be filled)
-* item 2 is of type 'textfield' and contains 1 subitem (I.e.: 1 text field to be filled)
-* item 3 is of type 'password' and contains 1 subitem (I.e.: 1 password field to be filled)
+You can watch this [video](https://www.youtube.com/watch?v=ytTwGaxZ9ns&t=6s) which illustrates the how-to here under.
 
-The first item contains:
-* Server Name: name of the server hosting the database. By default, it's simply 'localhost'.
-* Database Name: name of the database as you will see it in phpMyAdmin. By default, it will be 'phpservermon'.
+### Step 1
 
-The second item contains:
-* Account: the name of an Administrator account to be used to create the database. By default, it's 'root'.
+Right click on the root "Array" to add a first step with 'Database Information' as a title ("step_title": "Database Information") and "step validation" checked ("invalid_next_disabled": true). This last option will prevent the user to move to the next step if there is still a field not valid (All fields will be configured to be alphanumeric and non-blank. I.e.: mandatory).
 
-The third item contains:
-* Password: the password of the Administrator account here above.
+This first step will be used to collect information to create the database. It will be a screen with 3 items (each one with a description and one or several fields. Reminder: all fields in the same item must have the same type).
+
+Right click on the new "Array" and add 3 times "an item group":
+* item group 1 is of type 'textfield' and will contain 2 subitems (I.e.: 2 text field to be filled)
+* item group 2 is of type 'textfield' and will contain 1 subitem (I.e.: 1 text field to be filled)
+* item group 3 is of type 'password' and will contain 1 subitem (I.e.: 1 password field to be filled)
+
+The first item group contains:
+* The name of the server hosting the database: a textfield with 'pkgwizard_server_name' as a Key, 'Server Name' as a Description and 'localhost' as a Default Value. It will also have validators to be mandatory and alphanumeric ("validator": {"vtype": "alphanum","allowBlank": false})
+* The name of the database as you will see it in phpMyAdmin: a textfield with 'pkgwizard_db_Name' as a Key, 'Database Name' as a Description and 'phpservermon' as a default value. Use the same validators as above. To add this second textfield, right click on the last 'Array' (which already contains the textfield here above). 
+
+The second item group contains:
+* The name of an Administrator account to be used to create the database: a textfield with 'pkgwizard_admin_account' as a Key, 'Account' as a Description and 'root' as a default value. Use the same validators as above. 
+
+The third item group contains:
+* The password of the Administrator account here above: a password with 'pkgwizard_admin_password' as a Key and 'Password' as a Description. Use the same validators as above.
 
 `{
   "step_title": "Database Information",
-  "invalid_next_disabled": "False",
+  "invalid_next_disabled": false,
   "items": [
     {
       "type": "textfield",
@@ -65,6 +73,10 @@ The third item contains:
       "desc": "Enter Database Administrator account",
       "subitems": [
         {
+          "validator": {
+            "vtype": "alphanum",
+            "allowBlank": false
+          },
           "defaultValue": "root",
           "key": "pkgwizard_admin_account",
           "desc": "Account"
@@ -76,6 +88,10 @@ The third item contains:
       "desc": "Enter Database Administrator password",
       "subitems": [
         {
+          "validator": {
+            "vtype": "alphanum",
+            "allowBlank": false
+          },
           "key": "pkgwizard_admin_password",
           "desc": "Password"
         }
@@ -84,13 +100,64 @@ The third item contains:
   ]
 }`
 
-Step 2: collect information to configure php Server Monitor
+### Step 2
 
-<To de done>
+Right click on the root "Array" to add a second step with 'ServerMon Information' as a title ("step_title": "ServerMon Information") and "step validation" checked ("invalid_next_disabled": true).
 
-Notice. For some reasons, with my current version of DSM, I may not have several 'password' fields in the wizard. E.g.: If I do have two password, the second one takes the same value as the first one ?!
+This second step will be used to collect information to configure 'php Server Monitor'. It will be a screen with 2 items.
+
+Right click on the new "Array" and add 2 times "an item group":
+* item group 1 is of type 'textfield' and contains 1 subitem.
+* item group 2 is of type 'textfield' and contains 1 subitem. (See NB bellow about this one)
+
+The first item group contains:
+* The name of an account that will be used to log in php Server Monitor: a textfield with 'pkgwizard_srvmon_account' as a Key, 'Account' as a Description and 'servermon' as a default value. Use the same validators as previously. 
+
+The second item group contains:
+* The password for the account here above: a **textfield** with 'pkgwizard_srvmon_password' as a Key and 'Password' as a Description. Use the same validators as above.
+
+`{
+  "step_title": "ServerMon Information",
+  "invalid_next_disabled": true,
+  "items": [
+    {
+      "type": "textfield",
+      "desc": "Enter an account to access Server Monitor's Database",
+      "subitems": [
+        {
+          "validator": {
+            "vtype": "alphanum",
+            "allowBlank": false
+          },
+          "key": "pkgwizard_srvmon_account",
+          "defaultValue": "servermon",
+          "desc": "Account"
+        }
+      ]
+    },
+    {
+      "type": "textfield",
+      "desc": "Enter a Password for this account (will be visible in Server Monitor's config.php)",
+      "subitems": [
+        {
+          "validator": {
+            "vtype": "alphanum",
+            "allowBlank": false
+          },
+          "key": "pkgwizard_srvmon_password",
+          "defaultValue": "ServerMonitor!",
+          "desc": "Password"
+        }
+      ]
+    }
+  ]
+}`
+
+NB. For some reasons, with my current version of DSM, I may not have several 'password' fields in the wizard. E.g.: If I do have two password, the second one takes the same value as the first one ?! That's the reason why I am using a textfield in the second step to prompt for the user password.
 
 ## Creation of the installation scripts
+
+You can watch this [video](https://www.youtube.com/watch?v=piZYAfuG960) which illustrates the how-to here under.
 
 <To de done>
 
