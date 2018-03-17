@@ -111,7 +111,7 @@ Right click on the new "Array" and add 2 times "an item group":
 * item group 2 is of type 'textfield' and contains 1 subitem. (See NB bellow about this one)
 
 The first item group contains:
-* The name of an account that will be used to log in php Server Monitor: a textfield with 'pkgwizard_srvmon_account' as a Key, 'Account' as a Description and 'servermon' as a default value. Use the same validators as previously. 
+* The name of an account that will be used by 'php Server Monitor' to access its DB: a textfield with 'pkgwizard_srvmon_account' as a Key, 'Account' as a Description and 'servermon' as a default value. Use the same validators as previously. 
 
 The second item group contains:
 * The password for the account here above: a **textfield** with 'pkgwizard_srvmon_password' as a Key and 'Password' as a Description. Use the same validators as above.
@@ -153,7 +153,7 @@ The second item group contains:
   ]
 }`
 
-NB. For some reasons, with my current version of DSM, I may not have several 'password' fields in the wizard. E.g.: If I do have two password, the second one takes the same value as the first one ?! That's the reason why I am using a textfield in the second step to prompt for the user password.
+NB. For some reasons, with my current version of DSM, I may not have several 'password' fields in the wizard. E.g.: If I do have two password, the second one takes the same value as the first one ?! That's the reason why I am using a textfield in the second step to prompt for the password.
 
 ## Creation of the installation scripts
 
