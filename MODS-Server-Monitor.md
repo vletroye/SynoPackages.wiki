@@ -145,7 +145,6 @@ The second item group contains:
             "allowBlank": false
           },
           "key": "pkgwizard_srvmon_password",
-          "defaultValue": "ServerMonitor!",
           "desc": "Password"
         }
       ]
