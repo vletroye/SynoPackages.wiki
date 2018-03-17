@@ -46,7 +46,7 @@ The second item group contains:
 * The name of an Administrator account to be used to create the database: a textfield with 'pkgwizard_admin_account' as a Key, 'Account' as a Description and 'root' as a default value. Use the same validators as above. 
 
 The third item group contains:
-* The password of the Administrator account here above: a password with 'pkgwizard_admin_password' as a Key and 'Password' as a Description. Use the same validators as above.
+* The password of the Administrator account here above: a password with 'pkgwizard_admin_password' as a Key and 'Password' as a Description. Only uncheck "Allow Blank" as a validator (Indeed any character can be used).
 
 `{
   "step_title": "Database Information",
@@ -114,7 +114,7 @@ The first item group contains:
 * The name of an account that will be used by 'php Server Monitor' to access its DB: a textfield with 'pkgwizard_srvmon_account' as a Key, 'Account' as a Description and 'servermon' as a default value. Use the same validators as previously. 
 
 The second item group contains:
-* The password for the account here above: a **textfield** with 'pkgwizard_srvmon_password' as a Key and 'Password' as a Description. Use the same validators as above.
+* The password for the account here above: a **textfield** with 'pkgwizard_srvmon_password' as a Key and 'Password' as a Description. Only uncheck "Allow Blank" as a validator (Indeed any character can be used).
 
 `{
   "step_title": "ServerMon Information",
