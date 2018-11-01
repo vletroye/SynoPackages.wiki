@@ -1,35 +1,21 @@
 # Description
 
-This is a repackaging of [Gate One](https://synocommunity.com/package/gateone) for Synology created with '[Mods Packager](https://github.com/vletroye/Mods)'.
+This is a repackaging of [Gate One](https://synocommunity.com/package/gateone) for Synology created with '[Mods Packager](https://github.com/vletroye/Mods)'. 
 
-The official Package of Gate One doesn't work anymore with DSM 6 as you can read if you google on "Synology", "GateOne". So, I did use information found on the web to make a new version which runs fine on DSM 6.x and which opens in a DSM iFrame instead of opening in a new window. Obviously, it's still possible to access it on its own administration port!
+The official Package of Gate One was not working anymore with DSM 6.x as you can read if you google on "Synology", "GateOne". Fortunately, M4tt075 did a fix which used to published on his [GitHub](https://github.com/m4tt075/spksrc).
+
+I did download and customize M4tt075's package to open GateOne in a DSM iFrame instead of opening it in a new window. Obviously, it's still possible to access it on its own administration port!
 
 # Notice
 
-The fix is provided by [Arnoxit](https://github.com/arnoxit) and [Daniele Segato](https://github.com/danielesegato)
-See [Here](https://github.com/liftoff/GateOne/issues/588) and [Here](https://github.com/SynoCommunity/spksrc/issues/2340).
+A first fix was provided by [Arnoxit](https://github.com/arnoxit) and [Daniele Segato](https://github.com/danielesegato)
+See the whole story [Here](https://github.com/liftoff/GateOne/issues/588) and [Here](https://github.com/SynoCommunity/spksrc/issues/2340).
 
-Embedding Gate One in a DSM iFrame doesn't work out of the box. I had to open a page which does a redirection to the administration url. If it does not run successfully the first time you open it windowed, use the context menu "Open in new window" and log in. Later, opening it windowed should work (I still don't know why this happened to me).
+Embedding Gate One in a DSM iFrame initially didn't work out of the box. I had to open a page doing a redirection to the administration url. With M4tt075 version, I don't have this issue anymore ?!
+
+If GateOne does not run successfully the first time you open it windowed, use the context menu "Open in new window" and log in. Later, opening it windowed should work (I still don't know why this happened to me).
 
 # Making of
-
-The following changes have been done in the "start-stop-status" file, under /scripts:
-
-In the method start_daemon (), the copy of the certificate is replaced by:
-
-> cp /usr/syno/etc/certificate/system/default/cert.pem /usr/syno/etc/certificate/system/default/privkey.pem ${INSTALL_DIR}/ssl/
-
-In both start_daemon () and stop_daemon (), "su ${USER}" is changed into "sudo -u ${USER} sh"
-
-start_daemon():
-```bash
-sudo -u ${USER} sh -c "PATH=${PATH} nohup ${PYTHON} ${GATEONE} --settings_dir=${SETTINGS_DIR} > ${INSTALL_DIR}/var/gateone_startup.log &"
-```
-
-stop_daemon():
-```bash
-sudo -u ${USER} sh -c "PATH=${PATH} ${PYTHON} ${GATEONE} --kill --settings_dir=${SETTINGS_DIR}"
-```
 
 To open Gate One in a DSM iFrame, it was not sufficient to make the item "embedded" (legacy). I had to call a php page which redirects to the actual administration url. But to not depend on the WebStation and the package Init_3rdparty, I did also create a cgi script as illustrated in the package [MODS HelloWorld CGI](https://github.com/vletroye/SynoPackages/wiki/MODS-HelloWorld-CGI)
 
