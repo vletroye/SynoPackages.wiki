@@ -7,9 +7,10 @@ It contains one 'WebApp' which can **list all Packages** installed on your Synol
 
 The package can also '**start**' and '**stop**' packages. This is useful as moving a Package will stop all reverse dependencies. Once a package moved, you could have to restart the dependencies manually, one by one (This is implemented but does not work with packages taking time to restart).
 
-Finally, the package can display **forward and reverse dependencies**, which is useful before moving of erasing a package to know where are the possible impacts.
+Finally, the package should display **forward and reverse dependencies**, which is useful before moving of erasing a package to know where are the possible impacts.
 * reverse-dependencies on a package X are packages depending on X.
 * forward-dependencies on a package X are packages on which A depends.
+But since the latest version of the DSM (6.1.x), dependencies are not listed anymore ?!
 
 NB: The 'Reset' button can be used to reset the current selection in the UI. It does not trigger any action on Synology.
 
@@ -17,11 +18,9 @@ NB: The 'Reset' button can be used to reset the current selection in the UI. It 
 
 # Notice
 
-* a 'WebApp' based on php has a dependency on the [Package Init_3rdparty](https://www.cphub.net/?p=init3p). This one will initialize the system Web Server to run your php application. Concretely, it allows this Web Server to access files and execute programs not under a valid path (/var/services/tmp, /etc.defaults, /usr/bin/php, /usr/syno/synoman, /etc, /var/run, /volume1/@tmp/php, /var/services/web, /var/services/photo, /var/services/blog, /var/services/homes).
+* In the past, this 'WebApp' based on php had a dependency on the [Package Init_3rdparty](https://www.cphub.net/?p=init3p). Init_3rdparty is used to initialize properly the system Web Server (the WebStation) to run a php application. Concretely, it allows this Web Server to access files and execute programs not under a valid path (/var/services/tmp, /etc.defaults, /usr/bin/php, /usr/syno/synoman, /etc, /var/run, /volume1/@tmp/php, /var/services/web, /var/services/photo, /var/services/blog, /var/services/homes). But now I am apply the trick of [Rob Van Aarle's trick](http://www.robvanaarle.com/blog/2014/08/embedded-php-app-without-dependencies-for-synology-nas/) to run my php application on nginx without dependency anymore on the WebStation. 
 
-* This package will restart apache-sys and apache-web
-
-* An alternative to using the Package Int_3rdparty would be to apply [Rob Van Aarle's trick](http://www.robvanaarle.com/blog/2014/08/embedded-php-app-without-dependencies-for-synology-nas/). But in this case, it would run as http instead of being run as root. Unfortunately, commands like 'synoservice' and 'synoservicectl', used by this package, may only be run as root...
+* Since the most recent versions of DSM, commands like 'synoservice' and 'synoservicectl' may only be run by the "root" user... Also, packages are installed with the "root" user and may therefore not be deleted or moved by the "http" user running nginx. To solve those issues, the Package is adding one entry in the /etc/sudoers file to authorize the "http" user to execute "synoservicectl", etc...
 
 * Erasing a Package can take time. If you still see it the Package Manager after clicking on 'Erase', possibly click on 'refresh'...
 
@@ -31,7 +30,7 @@ NB: The 'Reset' button can be used to reset the current selection in the UI. It 
 
 # Making of
 
-There is not special scripts used to start-stop/install/upgrade/remove this package.
+There is not special scripts used to start-stop/install/upgrade/remove this package except to create the nginx config required to run without dependency on the WebStation and to authorize the "http" user to run the mandatory scripts & commands.
 
 This is a 'Single App' Package, meaning that it may not contain several items. The resources are therefore directly under the 'dsmuidir' folder, next to the 'config' file and the 'images' folder.
 
