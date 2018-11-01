@@ -31,7 +31,7 @@ NB: The 'Reset' button can be used to reset the current selection in the UI. It 
 # Making of
 
 There is not special scripts used to start-stop/install/upgrade/remove this package except:
-* to authorize the "http" user to run the mandatory scripts & commands: http ALL=NOPASSWD: /usr/syno/sbin/synoservicecfg, SYNOPKG_PKGDEST/ui/rmpkg.sh, /volume1/@appstore/MODS_PackageManager/ui/mvpkg.sh
+* to authorize the "http" user to run the mandatory scripts & commands: http ALL=NOPASSWD: /usr/syno/sbin/synoservicecfg, /volume1/@appstore/MODS_PackageManager/ui/rmpkg.sh, /volume1/@appstore/MODS_PackageManager/ui/mvpkg.sh
 * to "deploy" the nginx config required to run this app without dependency on the WebStation 
 
 This is a 'Single App' Package, meaning that it may not contain several items. The resources are therefore directly under the 'dsmuidir' folder, next to the 'config' file and the 'images' folder.
