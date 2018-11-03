@@ -4,13 +4,13 @@ Coming soon (or later)... This package is tracing its own steps during installat
 
 Ex.:
 
-1. For an installation, with variable $SYNOPKG_PKG_STATUS = "INSTALL"
+**1. For an installation, with variable $SYNOPKG_PKG_STATUS = "INSTALL"**
 * the new installation wizard 
 * the new preinst in the temp /volume1/@tmp/pkginstall/scripts
 * the new postinst now ready in /var/packages/[package name]/scripts
 * the new start-stop-status 'start' in /var/packages/[package name]/scripts
 
-2. For an Upgrade, with variable $SYNOPKG_PKG_STATUS = "UPGRADE"
+**2. For an Upgrade, with variable $SYNOPKG_PKG_STATUS = "UPGRADE"**
 * the new upgrade wizard 
 * the old start-stop-status 'stop' still in /var/packages/[package name]/scripts
 * the new preupgrade in the temp /volume1/@tmp/pkginstall/scripts
@@ -23,13 +23,13 @@ Ex.:
 * the new start-stop-status 'status' already in /var/packages/[package name]/scripts
 * the new start-stop-status 'start' already in /var/packages/[package name]/scripts
 
-3. For an Uninstallation, with variable $SYNOPKG_PKG_STATUS="UNINSTALL"
+**3. For an Uninstallation, with variable $SYNOPKG_PKG_STATUS="UNINSTALL"**
 * the old uninstallation wizard 
 * the old start-stop-status 'stop' still in /var/packages/[package name]/scripts
 * the old preuninst still in /var/packages/[package name]/scripts
 * the old postuninst still in /var/packages/[package name]/scripts
 
-Folder created for the packages:
+**Folder created for the packages:**
 * /usr/syno/etc/packages/[package name]/ is created if it does not exist. It is not deleted automatically and can be used to keep files between installations or during upgrades
 * /volume1/@appstore/[package name]/ is created to deploy the application contained in the package. It is deleted during an upgrade or by the uninstallation
 * /var/packages/[package name]/ is the folder where the package is installed (with its scripts, wizards, etc...)
