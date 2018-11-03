@@ -30,8 +30,9 @@ Ex.:
 * the old postuninst still in /var/packages/[package name]/scripts
 
 **Folder created for the packages:**
-* /usr/syno/etc/packages/[package name]/ is created if it does not exist. It is not deleted automatically and can be used to keep files between installations or during upgrades
-* /volume1/@appstore/[package name]/ is created to deploy the application contained in the package. It is deleted during an upgrade or by the uninstallation
+* /usr/syno/etc/packages/[package name]/ is created if it does not exist. It is not deleted automatically and can be used to keep files between installations or during upgrades.
+* /volume1/@appstore/[package name]/ is created to deploy the application contained in the package. It is deleted during an upgrade or by the uninstallation.
+* /usr/syno/synoman/webman/3rdparty/[package name] -> /volume1/@appstore/[package name]/target/[dmsuidir]/ is created during installation and removed after uninstallation.
 * /var/packages/[package name]/ is the folder where the package is installed (with its scripts, wizards, etc...)
   * conf/
   * enabled (a file created if the package is "started". It is deleted when one stops the package)
