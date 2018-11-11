@@ -8,6 +8,8 @@ Ex.:
 * the new installation wizard 
 * the new preinst in the temp /volume1/@tmp/pkginstall/scripts
 * the new postinst now ready in /var/packages/[package name]/scripts
+* the new start-stop-status 'log' in /var/packages/[package name]/scripts
+* the new start-stop-status 'status' in /var/packages/[package name]/scripts
 * the new start-stop-status 'start' in /var/packages/[package name]/scripts
 
 **2. For an Upgrade, with variable $SYNOPKG_PKG_STATUS = "UPGRADE"**
