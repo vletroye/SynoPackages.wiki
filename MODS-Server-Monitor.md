@@ -19,6 +19,9 @@ Php Server Monitor was using a path without the page name 'index.php' (Ex.= http
 
 Also, to not depend on the package Init_3rdparty usually required to run php pages outside the default web root, I am using the technique described [here](https://github.com/vletroye/SynoPackages/wiki/MODS-Advanced-Test-CGI).
 
+Finally, note that when Server Monitor will run for the first time, it could fail to find the MySQL Drivers for PHP. This is because the adhoc extension is possibly not loaded by php. My CGI router is using the /etc/php/php.ini file. Open that file and check that you see find this: extension = pdo_mysql.so
+Once /etc/php/php.ini updated, execute in a ssh: sudo synoservicecfg --reload nginx
+
 # Making of
 
 I wanted to script the creation of the database required to install php Server Monitor and automate its configuration. For that purpose, I have added a WIZARDUI with two steps (i.e.: two screens) and installation scripts.
