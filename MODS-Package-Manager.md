@@ -1,9 +1,6 @@
 # Description
 
-This is a Package for Synology created with '[Mods Packager](https://github.com/vletroye/Mods)'.
-It illustrates how an application based on php and shell scripts can be run on Synology, in a DSM iframe.
-
-It contains one 'WebApp' which can **list all Packages** installed on your Synology. Selecting a Package via the UI, you can **move** it to another volume or **erase** it without taking dependencies into account, if any. These are two features not natively supported by Synology. Indeed, a package may only be uninstalled if there is not other package depending on it. And moving packages from a volume to another is a risky operation because there is not warranty that all dependencies are moved correctly. 
+This Package for Synology contains one 'WebApp' which can **list all Packages** installed on your Synology. Selecting a Package via the UI, you can **move** it to another volume or **erase** it without taking dependencies into account, if any. These are two features not natively supported by Synology. Indeed, a package may only be uninstalled if there is not other package depending on it. And moving packages from a volume to another is a risky operation because there is not warranty that all dependencies are moved correctly. 
 
 The package can also '**start**' and '**stop**' packages. This is useful as moving a Package will stop all reverse dependencies. Once a package moved, you could have to restart the dependencies manually, one by one (This is implemented but does not work with packages taking time to restart).
 
@@ -30,7 +27,7 @@ NB: The 'Reset' button can be used to reset the current selection in the UI. It 
 
 # Making of
 
-There is not special scripts used to start-stop/install/upgrade/remove this package except:
+There is no special scripts used to start-stop/install/upgrade/remove this package except:
 * to authorize the "http" user to run the mandatory scripts & commands: http ALL=NOPASSWD: /usr/syno/sbin/synoservicecfg, /volume1/@appstore/MODS_PackageManager/ui/rmpkg.sh, /volume1/@appstore/MODS_PackageManager/ui/mvpkg.sh
 * to "deploy" the nginx config required to run this app without dependency on the WebStation 
 
@@ -87,3 +84,6 @@ This shell script is taking one parameter as input: PACKAGE=$1
 # Illustration
 
 ![MODS Package Manager](https://i.imgur.com/hbmUlJW.png)
+
+This Package has been generated with '[Mods Packager](https://github.com/vletroye/Mods)'.
+It illustrates how an application based on php and shell scripts can be run on Synology, in a DSM iframe.
