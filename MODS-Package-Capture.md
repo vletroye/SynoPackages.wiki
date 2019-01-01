@@ -24,7 +24,7 @@ Finally 'MODS Capture Package' download locally the file @SYNOPKG_DOWNLOAD_[Pack
 * services.php: it is the back end part, running shell scripts to do the actual capture.
 * index.php: it is the front end, based on Jquery and doing ajax calls to the back end.
 
-##index.php
+## index.php
 
 The front end displays:
 * a listbox with the various volumes where a @tmp folder exists and 
@@ -38,14 +38,14 @@ Once the capture is completed server side, the download starts and the modal pop
 
 The download is based on the jquery plugin of [John Culviner](http://johnculviner.com/jquery-file-download-plugin-for-ajax-like-feature-rich-file-downloads).
 
-##services.php
+## services.php
 
 The back end offers two services: one to start the capture and one to cancel it.
 
-###Cancel
+### Cancel
 When the service is called to cancel the capture, it simply creates two files named 'stop' and 'cancel' into the folder folder/volume[i]/@tmp/SynoCapture/
 
-###Capture
+### Capture
 When the service is called to cancel the capture a package during its installation, it runs, in the background, a shell script which loops until file named 'stop' is found in the folder/volume[i]/@tmp/SynoCapture/
 
 During that loop, the shell script creates a hard copy of any file found in /volume[i]/@tmp/@synopkg/@download/
