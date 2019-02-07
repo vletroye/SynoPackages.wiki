@@ -19,7 +19,7 @@ If GateOne does not run successfully the first time you open it windowed, use th
 
 # Making of
 
-To open Gate One in a DSM iFrame, it was not sufficient to make the item "embedded" (legacy). I had to call a php page which redirects to the actual administration url. But to not depend on the WebStation and the package Init_3rdparty, I did also create a cgi script as illustrated in the package [MODS HelloWorld CGI](https://github.com/vletroye/SynoPackages/wiki/MODS-HelloWorld-CGI)
+To open Gate One in a DSM iFrame, it was not sufficient to make the item "embedded" (legacy). I had to call a php page which redirects to the actual administration url. But to not depend on the WebStation and the package Init_3rdparty, I did also create a cgi script as illustrated in the package [MODS Sample Basic CGI](https://github.com/vletroye/SynoPackages/wiki/MODS-Sample---Basic-CGI).
 
 Both (index.cgi and index.php) are stored in the folder /package/app/ and, INFO's field 'dsmuidir' being "app", the item opened by the Package is /webman/3rdparty/MODS_GateOne/index.cgi
 
