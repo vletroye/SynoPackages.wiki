@@ -2,7 +2,7 @@
 
 This is a repackaging of [Gate One](https://synocommunity.com/package/gateone) for Synology created with '[Mods Packager](https://github.com/vletroye/Mods)'. 
 
-The official Package of Gate One was not working anymore with DSM 6.x as you can read if you google on "Synology", "GateOne". Fortunately, M4tt075 did a fix which used to published on his [GitHub](https://github.com/m4tt075/spksrc).
+The official Package of Gate One was not working anymore with DSM 6.x as you can read if you google on "Synology", "GateOne". Fortunately, M4tt075 did a fix which used to be published on his [GitHub](https://github.com/m4tt075/spksrc).
 
 I did download and customize M4tt075's package to open GateOne in a DSM iFrame instead of opening it in a new window. Obviously, it's still possible to access it on its own administration port!
 
