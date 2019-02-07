@@ -11,7 +11,7 @@ I did download and customize M4tt075's package to open GateOne in a DSM iFrame i
 A first fix was provided by [Arnoxit](https://github.com/arnoxit) and [Daniele Segato](https://github.com/danielesegato).
 See the whole story [Here](https://github.com/liftoff/GateOne/issues/588) and [Here](https://github.com/SynoCommunity/spksrc/issues/2340).
 
-Embedding Gate One in a DSM iFrame didn't work out of the box. I had to open a page doing a redirection to the administration url. I have also removed the dependency on the WebStation, using the trick explained in the package [MODS HelloWorld CGI](https://github.com/vletroye/SynoPackages/wiki/MODS-HelloWorld-CGI).
+Embedding Gate One in a DSM iFrame didn't work out of the box. I had to open a page doing a redirection to the administration url. I have also removed the dependency on the WebStation, using the trick explained in the package [MODS Sample Basic CGI](https://github.com/vletroye/SynoPackages/wiki/MODS-Sample---Basic-CGI).
 
 I did customize a few things in the service-setup and start-stop-status script to be sure that start and stop steps would work smoothly.
 
