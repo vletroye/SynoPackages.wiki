@@ -20,7 +20,7 @@ An Image is used within the CSS. This illustrates that ressources like CSS and i
 
 # Making of
 
-All explanations are given [here](https://github.com/vletroye/SynoPackages/wiki/MODS-Advanced-Test-CGI).
+All explanations are given [here](https://github.com/vletroye/SynoPackages/wiki/MODS-Sample---Advanced-CGI).
 
 # Illustration
 
