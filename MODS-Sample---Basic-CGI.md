@@ -33,6 +33,8 @@ echo `date` "it will execute" $SCRIPT_FILENAME >> $LOG
 
 As you can see, this cgi script is logging each call to itself in a log file and execute next the page helloworld.php located next to it.
 
+NB.: here above, I was using php56. You can obviously update that script to use php70, php72 or php73 according to your need and the actual version of php installed on your NAS.
+
 In order to give access to the log file, the package includes a custom start-stop-script. So, you can click on "View Log" when opening the package in DSM's Package Center.
 
 ```bash
