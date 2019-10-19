@@ -23,9 +23,12 @@ To "Wake Up" a device, ACPI On Lan sends a "Magic Packet" created as explained [
 
 # Prerequisites
 
-InetUtils must be installed on your NAS to be able to resolve IP addresses, etc... I am using scripts described [here](http://www.beatificabytes.be/synology-how-to-get-mac-address-from-ip-address-and-vice-versa/).
+Php 7.3 must be installed
+
+InetUtils must also be installed. I am indeed using scripts described [here](http://www.beatificabytes.be/synology-how-to-get-mac-address-from-ip-address-and-vice-versa/).
 
 InetUtils can be installed on Synology using opkg (See [here](http://www.beatificabytes.be/use-opkg-instead-of-ipkg-on-synology/) to install opkg) : opkg install inetutils
 
+# Known issues
 
-
+If you get a message like "Initialization failed" when running Acpi-On-Lan for the first time, reopen it.
