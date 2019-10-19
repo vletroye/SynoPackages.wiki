@@ -28,6 +28,7 @@ Php 7.3 must be installed
 InetUtils must also be installed. I am indeed using scripts described [here](http://www.beatificabytes.be/synology-how-to-get-mac-address-from-ip-address-and-vice-versa/).
 
 InetUtils can be installed on Synology using opkg (See [here](http://www.beatificabytes.be/use-opkg-instead-of-ipkg-on-synology/) to install opkg) : opkg install inetutils
+After installation, reboot the Synology.
 
 # Known issues
 
