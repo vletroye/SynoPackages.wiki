@@ -23,13 +23,6 @@ To "Wake Up" a device, ACPI On Lan sends a "Magic Packet" created as explained [
 
 # Prerequisites
 
-Php 7.3 must be installed
+Php 7.3 must be installed.
 
-InetUtils must also be installed. I am indeed using scripts described [here](http://www.beatificabytes.be/synology-how-to-get-mac-address-from-ip-address-and-vice-versa/).
-
-InetUtils can be installed on Synology using opkg (See [here](http://www.beatificabytes.be/use-opkg-instead-of-ipkg-on-synology/) to install opkg) : opkg install inetutils
-After installation, reboot the Synology.
-
-# Known issues
-
-If you get a message like "Initialization failed" when running Acpi-On-Lan for the first time, reopen it.
+The "ping" command is used by this package. As it is running under the "http" account, its Setuid will be activated during the setup (chmaod +s).
