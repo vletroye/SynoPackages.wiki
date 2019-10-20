@@ -24,6 +24,7 @@ I am using the version of python available by default within the DSM: \bin\pytho
 
 To install pip, I have added those lines :
 > wget https ://bootstrap.pypa.io/get-pip.py
+
 > python get-pip.py
 
 To install virtualenv, I did add:
