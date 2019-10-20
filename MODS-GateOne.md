@@ -23,11 +23,11 @@ I have customized the "service-setup" file of GateOne (containing the shell scri
 I am using the version of python available by default within the DSM: \bin\python
 
 To install pip, I have added those lines :
-wget https://bootstrap.pypa.io/get-pip.py
-python get-pip.py
+> wget https ://bootstrap.pypa.io/get-pip.py
+> python get-pip.py
 
 To install virtualenv, I did add:
-pip install virtualenv
+> pip install virtualenv
 
 To open Gate One in a DSM iFrame, it was not sufficient to make the item "embedded" (legacy). I had to call a php page which redirects to the actual administration url. This page (index.php) is located in the folder /package/app/
 
