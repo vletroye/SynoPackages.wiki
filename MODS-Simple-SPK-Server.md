@@ -6,6 +6,12 @@ Coming soon (or later)... This is a MODIFIED version of the **simple Synology Pa
 
 The installation can take a lot of time (several long minutes depending on your CPU) due to the creation of the gpg key.
 
+The following errors during the setup can be ignored:
+- tail: cannot open 'gpg-conf' for reading: No such file or directory
+- gpg: /root/.gnupg/trustdb.gpg: trustdb created
+
+Be sure that a Default Profile PHP 7.3 is configured in the "General Settings" of the "WebStation".
+
 # Making of
 
 
