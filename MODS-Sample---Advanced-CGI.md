@@ -1,13 +1,14 @@
 # Description
 
 This is a Package for Synology created with '[Mods Packager](https://github.com/vletroye/Mods)'.
+
 It illustrates how to display a web application, based on php pages, in a DMS'iFrame **without any dependency on the Package Init_3rdparty**. (One difference is that Init_3rdparty runs the php scripts as root while here they are run as http).
 
 It's based on a post of [Rob Van Aarle](http://www.robvanaarle.com/blog/2014/08/embedded-php-app-without-dependencies-for-synology-nas/): the idea is to use php-cgi to execute all php page instead of php-fpm. For that purpose, Rob wrote a central cgi (a bash script) that handle all requests for any php page in the same folder. Redirecting all requests for php pages to that central cgi is made with an .htaccess file. The cgi script retrieves the name of the requested pages and executes them with php-cgi.
 
 It contains 4 items:
 * Advanced CGI DSM: this is going to call a page helloworld.php via the 'webmanager' (see Notice). The call will be redirected to a router.cgi script which will execute the php page called and display it in a DSM iframe.
-* Advanced CGI WEB: this is going to call a page helloworld.php via the 'webstation' (see Notice). The call will be redirected to a router.cgi script which will execute the php page called and display it in a new window.
+* Advanced CGI WEB: this is going to call a page helloworld.php via the 'webstation' (see Notice). The call will be redirected to a router.cgi script which will execute the php page and display it in a new window.
 * Advanced CGI DSM Check: this is going to call a page index.html via the 'webmanager'. The call will be redirected to a page enabled.html if redirection is working fine. Index.html tells the user that redirection is disabled while enabled.html tells the user that redirection is working fine.
 * Advanced CGI WEB Check: this is going to call a page index.html via the 'webstation'. The call will be redirected to a page enabled.html if redirection is working fine. Index.html tells the user that redirection is disabled while enabled.html tells the user that redirection is working fine.
 
@@ -134,11 +135,11 @@ server {
 Based on that, a conf file as here under can be used to redirect all call to php pages in a website created in the web root to a router.cgi script.
 
 ```javascript
-location ~ ^/@MODS_CGI@_Site/.*\.html {
+location ~ ^/@MODS_CGI@/.*\.html {
   root /var/services/web;
   rewrite .*\.html /@MODS_CGI@_Site/enabled.html break;
 }
-location ~ ^/@MODS_CGI@_Site/.*\.php {
+location ~ ^/@MODS_CGI@/.*\.php {
   root /var/services/web;
   include scgi_params;
   rewrite .*\.php /@MODS_CGI@_Site/router.cgi break;
@@ -224,7 +225,8 @@ rm -f /usr/syno/share/nginx/conf.d/www.$SYNOPKG_PKGNAME.conf
 ln -s $SYNOPKG_PKGDEST/ui/www.cgi.conf /usr/syno/share/nginx/conf.d/www.$SYNOPKG_PKGNAME.conf 
 
 # create a "symbolink website"
-ln -s $SYNOPKG_PKGDEST/ui "/var/services/web/$SYNOPKG_PKGNAME"_Site
+ln -s $SYNOPKG_PKGDEST/ui "/var/services/web/$SYNOPKG_PKGNAME"
+chown -h http:http "/var/services/web/$SYNOPKG_PKGNAME"
 
 sudo synoservicecfg --reload nginx
 
