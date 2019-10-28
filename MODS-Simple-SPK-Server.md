@@ -4,6 +4,7 @@ Coming soon (or later)... This is a MODIFIED version of the **simple Synology Pa
 
 # Notice
 
+The installation can take a lot of time (several long minutes depending on your CPU) due to the creation of the gpg key.
 
 # Making of
 
