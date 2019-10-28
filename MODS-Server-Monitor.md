@@ -12,7 +12,9 @@ In order to work on Synology, outside the standard root web folder (i.e: in the 
 
 Replace
 > $url = rtrim($url, '/');
+
 by
+
 > $url = rtrim($url, '/') . '/index.php';
 
 Php Server Monitor was using a path without the page name 'index.php' (Ex.= http://<YourSynology>/webman/3rdparty/MODS_ServerMonitor/?&mod=server_status). And this only work if the path of the application is under the root web folder of Synology. Also, I couldn't use an htaccess as it is not supported anymore on Synology; The most recent DSM versions are indeed using nginx instead of apache.
@@ -21,6 +23,10 @@ Also, to not depend on the package Init_3rdparty usually required to run php pag
 
 Finally, note that when Server Monitor will run for the first time, it could fail to find the MySQL Drivers for PHP. This is because the adhoc extension is possibly not loaded by php. My CGI router is using the /etc/php/php.ini file. Open that file and check that you see find this: extension = pdo_mysql.so
 Once /etc/php/php.ini updated, execute in a ssh: sudo synoservicecfg --reload nginx
+
+If you want Php Server Monitor to auto-update, create a "Schedueld Task" > "User-Defined Script" in the "Control Panel" > "Task Scheduler". Run it, e.g. every 15'. In the "Task Settings", use the command: 
+> /usr/local/bin/php73 /var/packages/MODS_ServerMonitor/target/ui/cron/status.cron.php
+
 
 # Making of
 
