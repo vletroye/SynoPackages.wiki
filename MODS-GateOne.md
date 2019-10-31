@@ -45,3 +45,6 @@ To not depend on the WebStation and the package Init_3rdparty, I have created a 
 If GateOne does not run successfully the first time you open it windowed, use the context menu "Open in new window" and log in. Later, opening it windowed should work (I still don't know why but this happened to me).
 
 If you get a message "This Webpage Was Blocked By an Extension", or if in the Debug Window of your browser you see "Refused to frame because it violates the following Content Security Policy directive: "frame-src 'self' ......", then go to the "DSM Main menu" and open the "Control Panel". Go to the "Security" tab and disable "Improve Security with HTTP  Content Security Policy (CSP) header". Once this is done, you have to wait (or reboot your NAS) as it seems that some php-cgi caches have to expire...
+
+If you have horrible noise when you open GateOne or do some actions, disable the bell Sound:
+![Disable the Bell Sound](https://i.imgur.com/dGC9npL.png)
