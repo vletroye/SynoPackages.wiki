@@ -14,7 +14,13 @@ I removed the dependency on the WebStation, using the trick explained in the pac
 
 I did customize a few things in the service-setup and start-stop-status script to be sure that start and stop steps would work smoothly. Among other, my package will install itself 'pip' and 'virtualenv', both required by the setup of GateOne. 
 
-It can be installed on a brand new DSM where python 2.7 is available out of the box. The only requirements is for you to install "Php 7.3".
+It can be installed on a brand new DSM where python 2.7 is available out of the box. The only requirements is for you to install "Php 7.3" (and enabling SSH obviously).
+
+I have also added an installation Wizard to configure 
+* the port to be used by GateOne
+* the use of https or http
+* the default port to be used by GateOne to connect to SSH
+* the default user to be used by GateOne to connect to SSH
 
 # Making of
 
@@ -48,3 +54,5 @@ If you get a message "This Webpage Was Blocked By an Extension", or if in the De
 
 If you have horrible noise when you open GateOne or do some actions, disable the bell Sound:
 ![Disable the Bell Sound](https://i.imgur.com/dGC9npL.png)
+
+If you have a blank window when opening GateOne embedded in the DSM and you access your DSM via https, you could have configured GateOne to be accessed via http. Opening an http page (here GateOne) in a frame of a site opened via https (here your DSM) is not authorized by Browsers like Chrome. Uninstall and reinstall GateOne and configure it to use https. NB.: opening GateOne via https inside a DSM opened via http is not an issue!
