@@ -187,6 +187,11 @@ fi
 
 Self-explanatory ;)
 
+for php7.3, use this instead of /usr/local/bin/php56-cgi :
+```
+/usr/local/bin/php73-cgi -c /usr/local/etc/php73/cli/php.ini -d open_basedir=none $SCRIPT_FILENAME $SCRIPT_PARAMETERS 2>&1
+```
+
 ## Installation Scripts
 
 As said above, package's installation script is creating various symbolic links and replacing the tag @MODS_CGI@ in the conf file for nginx. It is also restarting nginx to take the new conf files into account.
@@ -282,3 +287,24 @@ exit 0
 # Illustration
 
 ![Execute php pages via a cgi script](https://i.imgur.com/B8KEmCT.png)
+
+# Known issues
+
+## script is downloaded instead of being executed
+
+If your page is downloaded when you want to open it, 
+
+1. Start first by cleaning the cache of your browser (clear browsing data), re-login into the DSM and try again
+
+2. If it still does not work, be sure that your HTTP Backed-Server (in the General Settings of your Webstation) is Nginx.
+
+3. If you can confirm that Nginx is the engine in use, restart this one with the command: synoservicecfg --restart nginx
+Next, try again the step 1
+
+4. Be sure that the scripts run fine by executing this command in a SSH console run as root:
+/usr/local/bin/php73-cgi -c /usr/local/etc/php73/cli/php.ini -d open_basedir=none /var/packages/MODS_Sample_Simple_CGI/target/ui/index.php
+
+5. Be sure that all dsm.*.conf files under /usr/syno/share/nginx/conf.d/ are loaded by Nginx. This can be checked via: cat /etc/nginx/nginx.conf | grep syno
+You should see: include /usr/syno/share/nginx/conf.d/dsm.*.conf;
+
+6. Be sure that you are referenced (or copied) your custom nginx config into /usr/syno/share/nginx/conf.d/
