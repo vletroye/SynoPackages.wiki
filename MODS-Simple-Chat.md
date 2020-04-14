@@ -6,7 +6,7 @@ This is a MODS Packaging of the Most Simple Ajax Chat Ever developed by [Chris H
 
 1. Synology as now published its own chat application. This one is available via Synology's Package Center.
 
-**Making of**
+# Making of
 
 This package is simply publishing the scripts of Chris Hager using the technic described [here](https://github.com/vletroye/SynoPackages/wiki/MODS-Sample---Basic-CGI) (how to run a php page and display it in a DMS' iFrame without any dependency on the Package Init_3rdparty)
 
@@ -18,7 +18,7 @@ This package is simply publishing the scripts of Chris Hager using the technic d
 * No libraries at all (using pure XMLHttpRequest)
 * CSS styles & usernames
 
-## How it works
+**How it works**
 
 * index.html reads the content & sends your message to w.php
 * w.php writes the content and prunes it to $maxlines lines
