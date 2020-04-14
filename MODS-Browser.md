@@ -8,6 +8,8 @@ The interest of this package is very limited. It works fine with websites whoch 
 
 It won't work with most of the websites which "refuses to connect" and be displayed in a frame. Ex. Google, MSN, Microsoft, Apple, Yahoo, ... 
 
+You should prefer MODS PHProxy, which gets better results.
+
 # Making of
 
 1. This is a very basic html page using ajax to call the Snoopy script.
