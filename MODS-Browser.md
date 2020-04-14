@@ -4,7 +4,9 @@ This is simple script used to browse a page in a DSM window. It is based on the 
 
 # Notice
 
-The interest of this package is very limited. It won't work with most websites as they "refuse to connect" and be displayed in a frame (Ex. Google, MSN, Microsoft ...). It works fine however with some websites like w3c, wikipedia, reuters, thesun, ...
+The interest of this package is very limited. It works fine with websites whoch accept to be browsed in an iframe like w3c, wikipedia, reuters, thesun, ...
+
+It won't work with most of the websites which "refuses to connect" and be displayed in a frame. Ex. Google, MSN, Microsoft, Apple, Yahoo, ... 
 
 # Making of
 
