@@ -24,7 +24,7 @@ Also, to not depend on the package Init_3rdparty usually required to run php pag
 Finally, note that when Server Monitor will run for the first time, it could fail to find the MySQL Drivers for PHP. This is because the adhoc extension is possibly not loaded by php. My CGI router is using the /etc/php/php.ini file. Open that file and check that you see find this: extension = pdo_mysql.so
 Once /etc/php/php.ini updated, execute in a ssh: sudo synoservicecfg --reload nginx
 
-If you want Php Server Monitor to auto-update, create a "Schedueld Task" > "User-Defined Script" in the "Control Panel" > "Task Scheduler". Run it, e.g. every 15'. In the "Task Settings", use the command: 
+If you want Php Server Monitor to auto-update, create a "Scheduled Task" > "User-Defined Script" in the "Control Panel" > "Task Scheduler". Run it, e.g. every 15'. In the "Task Settings", use the command: 
 > /usr/local/bin/php73 /var/packages/MODS_ServerMonitor/target/ui/cron/status.cron.php
 
 
