@@ -305,9 +305,12 @@ Next, try again the step 1
 /usr/local/bin/php73-cgi -c /usr/local/etc/php73/cli/php.ini -d open_basedir=none /var/packages/MODS_Sample_Simple_CGI/target/ui/index.php
 
 5. Be sure that all dsm.\*.conf files under /usr/syno/share/nginx/conf.d/ are loaded by Nginx. This can be checked via: cat /etc/nginx/nginx.conf | grep syno
+
 You should see: include /usr/syno/share/nginx/conf.d/dsm.\*.conf;
+
 IMPORTANT: sometimes after an upgrade of DSM version, all your dsm.\*.conf are are deleted. As a consequence, you get this error in /var/log/nginx/error.log
+
 `10529#10529: *124323 connect() to unix:/run/php-fpm/php-fpm-3rdparty.sock failed (2: No such file or directory) while connecting to upstream, client: xxx.xxx.xxx.xxx, server: _, request: "GET /webman/3rdparty/<Your Package>/<Your page> HTTP/1.1", upstream: "fastcgi://unix:/run/php-fpm/php-fpm-3rdparty.sock:", host: "<Your Address>:<Admin Port>", referrer: "http://<Your Address>:<Admin Port>/"`
 
 
-6. Be sure that you are referenced (or copied) your custom nginx config into /usr/syno/share/nginx/conf.d/
+6. Be sure that you have referenced (or copied) your custom nginx config into /usr/syno/share/nginx/conf.d/
