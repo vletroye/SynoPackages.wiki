@@ -18,4 +18,6 @@ I am added a page to search for all devices on the same network as the Synology.
 
 # Known issues
 
-I still have to a a Form to edit the name of each found device
+* I still have to a a Form to edit the name of each found device.
+* When running embedded in DSM, there are frequent connection failures with the devices.
+* The page is not compact enough to display several devices onto the screen.
