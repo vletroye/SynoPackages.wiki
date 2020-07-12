@@ -1,0 +1,21 @@
+# Description
+
+This is a packaging of [Daikin Control](https://github.com/vletroye/daikin-control) for Synology created with '[Mods Packager](https://github.com/vletroye/Mods)'.
+
+# Notice
+
+This package embeds Daikin Control in a DSM iFrame. 
+
+It does not depend on the WebStation as using the trick explained in the package [MODS Sample Basic CGI](https://github.com/vletroye/SynoPackages/wiki/MODS-Sample---Basic-CGI).
+
+# Making of
+
+I am added a page to search for all devices on the same network as the Synology. It is simply based on the page used by [phpMyHue](http://fredbardin.github.io/phpMyHue/) to search for Philips Hue Bridge.
+
+# Illustration
+
+
+
+# Known issues
+
+I still have to a a Form to edit the name of each found device
