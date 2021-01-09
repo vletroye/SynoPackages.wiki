@@ -2,6 +2,10 @@
 
 This is a packaging of [Daikin Control](https://github.com/vletroye/daikin-control) for Synology created with '[Mods Packager](https://github.com/vletroye/Mods)'.
 
+# Sources
+
+Find the source code [here](https://github.com/vletroye/SynoPackages/tree/master/MODS%20Daikin%20Control)
+
 # Notice
 
 This package embeds Daikin Control in a DSM iFrame. 
