@@ -6,6 +6,10 @@ The official Package of GateOne was not working anymore with DSM 6.x as you can 
 
 I did download and customize M4tt075's package to open GateOne in a DSM iFrame instead of opening it in a new window. Obviously, it's still possible to access it on its own administration port! 
 
+# Sources
+
+Find the source code [here](https://github.com/vletroye/SynoPackages/tree/master/MODS%20GateOne)
+
 # Notice
 
 Embedding Gate One in a DSM iFrame didn't work out of the box. I had to open a page doing a redirection to the administration url. 
