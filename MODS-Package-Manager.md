@@ -13,6 +13,10 @@ NB: The 'Reset' button can be used to reset the current selection in the UI. It 
 
 **Use this package at your own risk !**
 
+# Sources
+
+Find the source code [here](https://github.com/vletroye/SynoPackages/tree/master/MODS%20Package%20Manager)
+
 # Notice
 
 * In the past, this 'WebApp' based on php had a dependency on the [Package Init_3rdparty](https://www.cphub.net/?p=init3p). Init_3rdparty is used to initialize properly the system Web Server (the WebStation) to run a php application. Concretely, it allows this Web Server to access files and execute programs not under a valid path (/var/services/tmp, /etc.defaults, /usr/bin/php, /usr/syno/synoman, /etc, /var/run, /volume1/@tmp/php, /var/services/web, /var/services/photo, /var/services/blog, /var/services/homes). But now I am apply the trick of [Rob Van Aarle's trick](http://www.robvanaarle.com/blog/2014/08/embedded-php-app-without-dependencies-for-synology-nas/) to run my php application on nginx without dependency anymore on the WebStation. 
