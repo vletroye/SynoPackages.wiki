@@ -2,6 +2,10 @@
 
 This is simple script used to browse a page in a DSM window. It is based on the [Snoopy php net client](https://github.com/endroy/Snoopy) of Endroy.
 
+# Sources
+
+Find the source code [here](https://github.com/vletroye/SynoPackages/tree/master/MODS%20Browser)
+
 # Notice
 
 The interest of this package is very limited. It works fine with websites whoch accept to be browsed in an iframe like w3c, wikipedia, reuters, thesun, ...
