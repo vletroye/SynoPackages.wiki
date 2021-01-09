@@ -2,6 +2,10 @@
 
 This is a MODS packaging of the Web Console developed by [Nickolay Kovalev](http://resume.nickola.ru). This one is a web-based application that allows to execute shell commands on a server directly from a browser (web-based SSH). The application is very light, does not require any database and can be installed and configured in about 3 minutes.
 
+# Sources
+
+Find the source code [here](https://github.com/vletroye/SynoPackages/tree/master/MODS%20Web%20Console)
+
 # Notice
 
 * This is less much complex than GateOne and does not support interactive features and commands such as midnight commander, ...
