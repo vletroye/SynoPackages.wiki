@@ -6,6 +6,10 @@ This package comes with a WIZARDUI which prompt the user to collect parameters r
 
 Php Server Monitor can be opened in a DSM iFrame (by default) or in a new window.
 
+# Sources
+
+Find the source code [here](https://github.com/vletroye/SynoPackages/tree/master/MODS%20Server%20Monitor)
+
 # Notice
 
 In order to work on Synology, outside the standard root web folder (i.e: in the folder /var/packages/<...>/target), I had to patch the function 'psm_build_url' in the file src\includes\functions.inc.php.
