@@ -4,6 +4,10 @@ This Package contains one 'WebApp' which can **Capture a Package** and download 
 
 **Use this package at your own risk !**
 
+# Sources
+
+Find the source code [here](https://github.com/vletroye/SynoPackages/tree/master/MODS%20Package%20Capture)
+
 # Notice
 
 This Package is based on findings published [here](http://www.beatificabytes.be/how-to-capture-a-synology-package-during-installation/) and updated [here](http://www.beatificabytes.be/capture-a-synology-package-during-installation/).
