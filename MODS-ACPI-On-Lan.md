@@ -2,6 +2,10 @@
 
 This is packaging of a web application I have made to list all devices on my LAN and wake up, shutdown, restart or set them in sleep or standby mode.
 
+# Sources
+
+Find the source code [here](https://github.com/vletroye/SynoPackages/tree/master/MODS%20AcpiOnLan)
+
 # Notice
 
 Shutdown, restart, sleep and standby mode are only supported by Windows and require a service to be installed.
