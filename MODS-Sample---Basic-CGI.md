@@ -10,7 +10,7 @@ It contains one url:
 
 # Notice
 
-Rob has a most advanced idea: to redirect calls to any php page to a single central cgi. Doing so, there is no need to write one cgi per php page and use those cgi in the hyperlinks. I did illustrate that idea in the package [MODS Advanced Test CGI](https://github.com/vletroye/SynoPackages/wiki/MODS-Advanced-Test-CGI).
+Rob has a most advanced idea: to redirect calls to any php page to a single central cgi. Doing so, there is no need to write one cgi per php page and use those cgi in the hyperlinks. I did illustrate that idea in the package [MODS Advanced Test CGI](https://github.com/vletroye/SynoPackages/wiki/MODS-Sample---Advanced-CGI).
 
 # Making of
 
