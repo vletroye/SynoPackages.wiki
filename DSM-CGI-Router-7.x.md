@@ -51,3 +51,48 @@ Next, configure your Package with a "privilege" file (/conf/privilege) containin
 ```
 
 And now, respectively in your postinst and preuninst scripts, you can link (sudo ln -s) and unlink (sudo unlink) your config file under _/usr/syno/share/nginx/conf.d/_.
+
+See [MODS Sample - Advanced CGI 7.x](MODS-Sample-Advanced-CGI-7.x) for illustration purpose.
+
+**Install via a SSH console**:
+
+With this technique, the internal system account running the installation doesn't need to be a sudoer. The idea is simple: execute the commands via a SSH console running with an administrator account (which is be definition a sudoer).
+
+To implement this idea, an installation wizard must prompt the user for an administrator account and password. Next, the installation scripts can use those credentials to open a SSH connection and execute any provided commands or scripts. The easiest way to execute commands via SSH being to use a php scripts and the ssh2.so module. Here is a shell script function for illustration purpose:
+
+```bash
+function ExecSSH() {
+	user=$1	# Admin account
+	pass=$2	# Admin password
+	port=$3 # SSH port
+	cmd=$4	# Command to execute
+	
+	# Find the php version to be used 
+	version=`php -v | grep "PHP " | cut -f2 -d " "`
+	major=`echo $version | cut -d. -f1`
+	minor=`echo $version | cut -d. -f2`
+	
+	if [ $0 == "-sh" ]; then
+		# If run from a -sh, assume that the php script os local
+		path="."
+	else
+		path="/var/packages/$SYNOPKG_PKGNAME/scripts"
+	fi
+	script="$path/exec.php"
+		
+	# Call PHP with ssh2 modules
+	output="$(php -dextension=/var/packages/PHP$major.$minor/target/usr/local/lib/php$major$minor/modules/ssh2.so "$script" -u "$user" -p "$pass" -s "127.0.0.1" -o "$port" -c "$cmd")"
+	ExitCode=$? #Do not add any line or comment between the command and this line retrieving its exit code!!
+	
+	LogInfo "$output"
+	return $ExitCode
+}
+```
+
+Here is a sample of call to be used in the postinst script (variables $MODS_* coming from the installation wizard):
+
+```bash
+ExecSSH "$MODS_ADMIN" "$MODS_PASSWORD" "$MODS_PORT" "ln -s $SYNOPKG_PKGDEST/ui/dsm.cgi.conf /usr/syno/share/nginx/conf.d/dsm.$SYNOPKG_PKGNAME.conf"
+```
+
+See [MODS Sample - Advanced CGI 7.x](MODS-Sample-Simple-CGI-7.x) for illustration purpose.
