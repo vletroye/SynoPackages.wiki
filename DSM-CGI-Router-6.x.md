@@ -1,4 +1,4 @@
-### Principle
+## Principle
 
 By default, in order to run, Web Applications such as [WordPress](https://www.synology.com/en-global/dsm/packages/WordPress) must be deployed under the www folder (web root): _/\<volumex\>/web_. Next, they can be accessed via _http(s)://\<synology\>/\<package\>_.
 
@@ -18,9 +18,7 @@ The only difference is that Init_3rdparty runs the php scripts as 'root', while 
 
 * **In order to use a CGI router with apache**, a .htaccess file must be made available. Notice that the default http backend server of Synology is nginx since DSM 6.x. So, theoretically, this flavor of the CGI router should not be used anymore (And to be honest, I didn't test it since a while).
 
-***
-
-### Simple version
+## Simple version
 
 If you don't run a complete website but only have a few php scripts, you can create a CGI script for each one (or one CGI script with a parameter).
 Doing so, you don't need an .htaccess or a config file copied or linked under the nginx config folder to route any call of a php page to your central CGI.
@@ -50,9 +48,7 @@ cmd74=(/usr/local/bin/php74-cgi -c /usr/local/etc/php74/cli/php.ini -d open_base
 
 See [MODS Sample - Basic CGI](MODS-Sample-Basic-CGI) for illustration purpose.
 
-***
-
-### Advanced version
+## Advanced version
 
 With the Advanced version all calls to any php pages under the package deployment folder are redirected to a central CGI.
 
