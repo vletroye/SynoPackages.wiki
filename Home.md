@@ -6,7 +6,7 @@ Those 'Package Folders' can be opened with "[Mods Packager](https://github.com/v
 
 They should theoretically all be published on my own '_Simple SPK server_' [Accessible here](http://olympe.letroye.be/sspks/).
 
-If you want to start your own package from a sample, I suggest to look at "[MODS Dummy](https://github.com/vletroye/SynoPackages/wiki/MODS-Dummy)" if you are using a DSM 6.x or lower. If you are using a DSM 7.x Beta, look at "[MODS Dummy](https://github.com/vletroye/SynoPackages/wiki/MODS-Dummy-7.x)"
+If you want to start your own package from a sample, I suggest to look at "[MODS Dummy](https://github.com/vletroye/SynoPackages/wiki/MODS-Dummy)" if you are using a DSM 6.x or lower. If you are using a DSM 7.x Beta, look at "[MODS Dummy 7.x](https://github.com/vletroye/SynoPackages/wiki/MODS-Dummy-7.x)"
 
 As Packages for DSM 6.X are currently not supported by DSM 7.x, I have created two lists:
 1. [Packages for DSM 6.x](https://github.com/vletroye/SynoPackages/wiki/DSM-6.x) (and older)
