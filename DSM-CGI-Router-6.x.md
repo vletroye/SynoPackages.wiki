@@ -12,9 +12,9 @@ Instead of using Init_3rdparty, I am using a trick: a CGI router based on an ide
 
 The only difference is that Init_3rdparty runs the php scripts as 'root', while the CGI router runs them as 'http', which is anyway preferred from a security Perspective. In addition, using a CGI router remove also the dependency on the Web Station!
 
-* **In order to use a **central CGI** router with nginx**, a config file must be linked under the etc/conf/ folder of nginx, during installation (it's the config file going to route all calls to php scripts in the package folder to the CGI script). This requires root access. It was not an issue with DSM 6.x and older as Packages were installed as root per default. But since DSM 7.x, Packages are installed with their own technical account. Fortunately, there are workarounds (See [DSM CGI Router 7.x](DSM-CGI-Router-7.x))
+* **In order to use a **central CGI** router with nginx**, a config file must be copied or linked under the etc/conf/ folder of nginx, during installation (it's the config file going to route all calls to php scripts in the package folder to the CGI script). This requires root access. It was not an issue with DSM 6.x and older as Packages were installed as root per default. But since DSM 7.x, Packages are installed with their own technical account. Fortunately, there are workarounds (See [DSM CGI Router 7.x](DSM-CGI-Router-7.x))
 
-* **There is no need to link a config file** under the nginx config folder if you are using one CGI router per php scripts to be called (See here under).
+* **There is no need to copy or link a config file** under the nginx config folder if you are using one CGI router per php scripts to be called (See here under).
 
 * **In order to use a CGI router with apache**, a .htaccess file must be made available. Notice that the default http backend server of Synology is nginx since DSM 6.x. So, theoretically, this flavor of the CGI router should not be used anymore (And to be honest, I didn't test it since a while).
 
@@ -23,7 +23,7 @@ The only difference is that Init_3rdparty runs the php scripts as 'root', while 
 ### Simple version
 
 If you don't run a complete website but only have a few php scripts, you can create a CGI script for each one (or one CGI script with a parameter).
-Doing so, you don't need an .htaccess or a config file linked under the nginx config folder to route any call of a php page to your central CGI.
+Doing so, you don't need an .htaccess or a config file copied or linked under the nginx config folder to route any call of a php page to your central CGI.
 
 Ex.: to call a php script named helloworld.php, with php73, such a CGI script will look like this:
 
