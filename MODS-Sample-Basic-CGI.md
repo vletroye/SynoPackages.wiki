@@ -1,4 +1,4 @@
-# Description
+## Description
 
 This is a Basic Package for Synology created with '[Mods Packager](https://github.com/vletroye/Mods)'.
 It illustrates how to run a php page and display it in a DMS' iFrame **without any dependency on the Package Init_3rdparty**. (One difference is that Init_3rdparty runs the php scripts as root while here they are run as http).
@@ -8,11 +8,11 @@ It's based on a post of [Rob Van Aarle](http://www.robvanaarle.com/blog/2014/08/
 It contains one url:
 * Basic CGI Hello World: this is a call to a helloworld.cgi script which executes a helloworld.php page. That's the basics of Rob's idea. It works fine on DSM 6.1, i.e. with nginx !
 
-# Notice
+## Notice
 
 Rob has a most advanced idea: to redirect calls to any php page to a single central cgi. Doing so, there is no need to write one cgi per php page and use those cgi in the hyperlinks. I did illustrate that idea in the package [MODS Advanced Test CGI](https://github.com/vletroye/SynoPackages/wiki/MODS-Sample---Advanced-CGI).
 
-# Making of
+## Making of
 
 This package contains one "WebApp" item pointing at the script helloworld.cgi here under
 
@@ -68,6 +68,6 @@ chmod o+w $LOG
 exit 0
 ```
 
-# Illustration
+## Illustration
 
 ![php page executed by php-cgi](https://i.imgur.com/TidqPbz.png)
