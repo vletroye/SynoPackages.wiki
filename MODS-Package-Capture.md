@@ -47,7 +47,7 @@ The download is based on the jquery plugin of [John Culviner](http://johnculvine
 
 The back end offers three services: one to start the capture, one to cancel it and one to (re)download the last captured spk.
 
-*$Cancel**
+**Cancel**
 When the service is called to cancel the capture, it simply creates two files named 'stop' and 'cancel' into the folder folder/volume[i]/@tmp/SynoCapture/
 
 **Capture**
