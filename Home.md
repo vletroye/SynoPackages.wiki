@@ -34,7 +34,7 @@ You install those packages **at your own risk**! I highly recommend you to test 
 
 ### About CGI Routers
 
-Most of my Packages are using a "CGI router". This is a trick used to run php scripts (web pages) without any dependency on the [Synology Web Station](https://www.synology.com/en-global/dsm/packages/WebStation) and the [Package Init_3rdparty](https://www.cphub.net/?p=init3p) (A package enabling applications to run php scripts outside the root web folder). While Init_3rdparty runs the php scripts as 'root', my CGI router runs them as 'http'.
+Most of my Packages are using a "CGI router". This is a trick used to run php scripts (web pages) without any dependency on the [Synology Web Station](https://www.synology.com/en-global/dsm/packages/WebStation) and the [Package Init_3rdparty](https://www.cphub.net/?p=init3p) (A package enabling applications to run php scripts outside the root web folder).
 
 See details about CGI Routers here:
 1. for [DSM 6.x](DSM-CGI-Router-6.x)
