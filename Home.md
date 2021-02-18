@@ -44,3 +44,7 @@ My CGI router is based on a post of [Rob Van Aarle](http://www.robvanaarle.com/b
 In order to use my CGI router, the packages have to link a config file under the nginx etc/conf/ folder during installation. This requires root access. It was not an issue with DSM 6.x and older as Packages were installed as root per default. But since DSM 7.x, Packages are installed with their own technical account. Fortunately, there are workarounds:
 * Either specify, in the package privilege file, an installation account granted sudo rights without password on the command ln and unlink.
 * Or, during installation, execute the commands via SSH using an admin account.
+
+See details about CGI Routers here:
+* for [DSM 6.x](DSM-CGI-Router-6.x)
+* for [DSM 7.x](DSM-CGI-Router-7.x)
