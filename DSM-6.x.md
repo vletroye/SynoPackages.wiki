@@ -13,6 +13,7 @@ The following ones are real applications:
 * [MODS Server Monitor](MODS-Server-Monitor): an application to monitor your online services.
 * [MODS Simple Chat](MODS-Simple-Chat): a simple Web UI to chat with other users on the same Synology.
 * [MODS Serviio 2.1]: an installer of Serviio version 2.1 for Synology
+* [MODS Browser](MODS-Browser): a browser based on [Snoopy](https://github.com/endroy/Snoopy) embedded in a DSM window.
 * [MODS phpMyAdmin 4.9.0]: the version 4.9.0 of phpMyAdmin for Synology
 * [MODS phpMyAdmin 4.9.1]: the version 4.9.1 of phpMyAdmin for Synology
 * [MODS phpMyAdmin 5.0.2]: the version 5.0.2 of phpMyAdmin for Synology
@@ -28,7 +29,6 @@ The following ones are for illustration purpose only:
 * [MODS SPK Tracer](MODS-SPK-Tracer): a package logging a lot of info, for tracing purpose, during its own installation/upgrade/uninstallation.
 
 The following ones are drafts **to not be used**:
-* [MODS Browser]
 * [MODS PHProxy]
 * [MODS Flex TV Emb]: a packaging of [Flex TV](https://github.com/d8ahazard/FlexTV/wiki/Introduction) displayed in a DSM window.
 * [MODS Flex TV]: a packaging of [Flex TV](https://github.com/d8ahazard/FlexTV/wiki/Introduction) displayed in its own tab.
