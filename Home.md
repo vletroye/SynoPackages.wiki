@@ -46,5 +46,5 @@ In order to use my CGI router, the packages have to link a config file under the
 * Or, during installation, execute the commands via SSH using an admin account.
 
 See details about CGI Routers here:
-* for [DSM 6.x](DSM-CGI-Router-6.x)
-* for [DSM 7.x](DSM-CGI-Router-7.x)
+1. for [DSM 6.x](DSM-CGI-Router-6.x)
+1. for [DSM 7.x](DSM-CGI-Router-7.x)
