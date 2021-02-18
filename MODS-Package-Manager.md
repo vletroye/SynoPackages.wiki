@@ -1,4 +1,4 @@
-# Description
+## Description
 
 This Package for Synology contains one 'WebApp' which can **list all Packages** installed on your Synology. Selecting a Package via the UI, you can **move** it to another volume or **erase** it without taking dependencies into account, if any. These are two features not natively supported by Synology. Indeed, a package may only be uninstalled if there is not other package depending on it. And moving packages from a volume to another is a risky operation because there is not warranty that all dependencies are moved correctly. 
 
@@ -13,11 +13,11 @@ NB: The 'Reset' button can be used to reset the current selection in the UI. It 
 
 **Use this package at your own risk !**
 
-# Sources
+## Sources
 
 Find the source code [here](https://github.com/vletroye/SynoPackages/tree/master/MODS%20Package%20Manager)
 
-# Notice
+## Notice
 
 * In the past, this 'WebApp' based on php had a dependency on the [Package Init_3rdparty](https://www.cphub.net/?p=init3p). Init_3rdparty is used to initialize properly the system Web Server (the WebStation) to run a php application. Concretely, it allows this Web Server to access files and execute programs not under a valid path (/var/services/tmp, /etc.defaults, /usr/bin/php, /usr/syno/synoman, /etc, /var/run, /volume1/@tmp/php, /var/services/web, /var/services/photo, /var/services/blog, /var/services/homes). But now I am apply the trick of [Rob Van Aarle's trick](http://www.robvanaarle.com/blog/2014/08/embedded-php-app-without-dependencies-for-synology-nas/) to run my php application on nginx without dependency anymore on the WebStation. 
 
@@ -29,7 +29,7 @@ Find the source code [here](https://github.com/vletroye/SynoPackages/tree/master
 
 ![Stopping WebStation](https://i.imgur.com/VPNgd0C.png)
 
-# Making of
+## Making of
 
 There is no special scripts used to start-stop/install/upgrade/remove this package except:
 * to authorize the "http" user to run the mandatory scripts & commands: http ALL=NOPASSWD: /usr/syno/sbin/synoservicecfg, /volume1/@appstore/MODS_PackageManager/ui/rmpkg.sh, /volume1/@appstore/MODS_PackageManager/ui/mvpkg.sh
@@ -53,7 +53,7 @@ Ex.: Here under
 * to retrieve the list of all available volumes, as targets to move packages, the php page executes: df -la --output=target | grep volume
 * to get the status of the all packages, the php page executes and parse the output of: /usr/syno/sbin/synoservicecfg --status
 
-## mvpkg.sh
+### mvpkg.sh
 
 This shell script is taking two parameters as input: TARGET=$1 and PACKAGE=$2
 
@@ -85,7 +85,7 @@ This shell script is taking one parameter as input: PACKAGE=$1
 * It deletes first any possible links: /usr/syno/synoman/webman/3rdparty/$PACKAGE and /usr/local/$PACKAGE
 * It deletes next the folders /$volume/@appstore/$PACKAGE and /var/packages/$PACKAGE
 
-# Illustration
+## Illustration
 
 ![MODS Package Manager](https://i.imgur.com/hbmUlJW.png)
 
