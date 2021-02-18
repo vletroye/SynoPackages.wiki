@@ -5,7 +5,8 @@ This Repository contains a list of folders with "Package Sources" for Synology. 
 * by creating my own Packages (Ex.: 'MODS Package Manager' which is a package to help in moving packages from a volume to another)
 * by packaging existing applications (Ex.: 'MODS Server Monitor' is a package to deploy [Php Server Monitor](https://www.phpservermonitor.org) on Synology)
 
-Those 'Package Folders' can be opened with "[Mods Packager](https://github.com/vletroye/Mods)", a Windows UI I wrote to build SPK files (Synology Packages). Briefly said: run "[Mods Packager](https://github.com/vletroye/Mods)" and open any of the folders available here, either by using the menu "File > Open" or by drag&dropping the folder or the .spk file onto Mods Packager's Main UI.
+Those 'Package Folders' can be opened with "[Mods Packager](https://github.com/vletroye/Mods)", a Windows UI I wrote to build Synology Packages (Actually **Mods Packager** (_My Own DSM Shortcut_) was initially created to add shortcuts on the DSM Desktop in order to easily open Urls).
+> Run "[Mods Packager](https://github.com/vletroye/Mods)" and open any of the folders available here, either by using the menu "File > Open" or by drag&dropping the folder or the .spk file onto Mods Packager's Main UI.
 
 If you want to start your own package from a sample, I suggest to look at "[MODS Dummy](https://github.com/vletroye/SynoPackages/wiki/MODS-Dummy)" if you are using a DSM 6.x or lower. If you are using a DSM 7.x Beta, look at "[MODS Dummy 7.x](https://github.com/vletroye/SynoPackages/wiki/MODS-Dummy-7.x)"
 
