@@ -52,7 +52,7 @@ Next, configure your Package with a "privilege" file (/conf/privilege) containin
 
 And now, respectively in your postinst and preuninst scripts, you can link (sudo ln -s) and unlink (sudo unlink) your config file under _/usr/syno/share/nginx/conf.d/_.
 
-See [MODS Sample - Advanced CGI 7.x](MODS-Sample-Advanced-CGI-7.x) for illustration purpose.
+See [MODS Sample - Simple CGI 7.x](MODS-Sample-Simple-CGI-7.x) for illustration purpose.
 
 **Install via a SSH console**:
 
@@ -95,4 +95,4 @@ Here is a sample of call to be used in the postinst script (variables $MODS_* co
 ExecSSH "$MODS_ADMIN" "$MODS_PASSWORD" "$MODS_PORT" "ln -s $SYNOPKG_PKGDEST/ui/dsm.cgi.conf /usr/syno/share/nginx/conf.d/dsm.$SYNOPKG_PKGNAME.conf"
 ```
 
-See [MODS Sample - Simple CGI 7.x](MODS-Sample-Simple-CGI-7.x) for illustration purpose.
+See [MODS Sample - Advanced CGI 7.x](MODS-Sample-Advanced-CGI-7.x) for illustration purpose.
