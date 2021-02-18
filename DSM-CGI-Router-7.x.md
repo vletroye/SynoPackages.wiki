@@ -95,4 +95,4 @@ Here is a sample of call to be used in the postinst script (variables $MODS_* co
 ExecSSH "$MODS_ADMIN" "$MODS_PASSWORD" "$MODS_PORT" "ln -s $SYNOPKG_PKGDEST/ui/dsm.cgi.conf /usr/syno/share/nginx/conf.d/dsm.$SYNOPKG_PKGNAME.conf"
 ```
 
-See [MODS Sample - Advanced CGI 7.x](MODS-Sample-Simple-CGI-7.x) for illustration purpose.
+See [MODS Sample - Advanced CGI 7.x](MODS-Sample-Advanced-CGI-7.x) for illustration purpose.
