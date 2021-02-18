@@ -48,7 +48,7 @@ cmd73=(/usr/local/bin/php73-cgi -c /usr/local/etc/php73/cli/php.ini -d open_base
 cmd74=(/usr/local/bin/php74-cgi -c /usr/local/etc/php74/cli/php.ini -d open_basedir=none "$SCRIPT_FILENAME" "$SCRIPT_PARAMETERS" 2>&1)
 ```
 
-See [MODS Sample - Basic CGI](MODS-Sample-Basic-CGI) for illustration purpose
+See [MODS Sample - Basic CGI](MODS-Sample-Basic-CGI) for illustration purpose.
 
 ***
 
@@ -127,3 +127,5 @@ else
   "${cmd[@]}" 2>&1
 fi
 ```
+
+See [MODS Sample - Advanced CGI](MODS-Sample-Advanced-CGI) for illustration purpose.
