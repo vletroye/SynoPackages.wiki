@@ -1,4 +1,4 @@
-# Description
+## Description
 
 This is a packaging of [Php Server Monitor](https://www.phpservermonitor.org/) for Synology created with '[Mods Packager](https://github.com/vletroye/Mods)'.
 
@@ -6,11 +6,11 @@ This package comes with a WIZARDUI which prompt the user to collect parameters r
 
 Php Server Monitor can be opened in a DSM iFrame (by default) or in a new window.
 
-# Sources
+## Sources
 
 Find the source code [here](https://github.com/vletroye/SynoPackages/tree/master/MODS%20Server%20Monitor)
 
-# Notice
+## Notice
 
 In order to work on Synology, outside the standard root web folder (i.e: in the folder /var/packages/<...>/target), I had to patch the function 'psm_build_url' in the file src\includes\functions.inc.php.
 
@@ -32,15 +32,15 @@ If you want Php Server Monitor to auto-update, create a "Scheduled Task" > "User
 > /usr/local/bin/php73 /var/packages/MODS_ServerMonitor/target/ui/cron/status.cron.php
 
 
-# Making of
+## Making of
 
 I wanted to script the creation of the database required to install php Server Monitor and automate its configuration. For that purpose, I have added a WIZARDUI with two steps (i.e.: two screens) and installation scripts.
 
-## Creation of the WIZARDUI 
+### Creation of the WIZARDUI 
 
 You can watch this [video](https://www.youtube.com/watch?v=ytTwGaxZ9ns&t=6s) which illustrates the how-to here under.
 
-### Step 1
+**Step 1**
 
 Right click on the root "Array" to add a first step with 'Database Information' as a title ("step_title": "Database Information") and "step validation" checked ("invalid_next_disabled": true). This last option will prevent the user to move to the next step if there is still a field not valid (All fields will be configured to be alphanumeric and non-blank. I.e.: mandatory).
 
@@ -61,7 +61,8 @@ The second item group contains:
 The third item group contains:
 * The password of the Administrator account here above: a password with 'pkgwizard_admin_password' as a Key and 'Password' as a Description. Only uncheck "Allow Blank" as a validator (Indeed any character can be used).
 
-`{
+```
+{
   "step_title": "Database Information",
   "invalid_next_disabled": false,
   "items": [
@@ -111,9 +112,10 @@ The third item group contains:
       ]
     }
   ]
-}`
+}
+```
 
-### Step 2
+**Step 2**
 
 Right click on the root "Array" to add a second step with 'ServerMon Information' as a title ("step_title": "ServerMon Information") and "step validation" checked ("invalid_next_disabled": true).
 
@@ -167,13 +169,13 @@ The second item group contains:
 
 NB. For some reasons, with my current version of DSM, I may not have several 'password' fields in the wizard. E.g.: If I do have two password, the second one takes the same value as the first one ?! That's the reason why I am using a textfield in the second step to prompt for the password.
 
-## Creation of the installation scripts
+### Creation of the installation scripts
 
 You can watch this [video](https://www.youtube.com/watch?v=piZYAfuG960) which illustrates the how-to here under.
 
 <To de done>
 
-# Illustration
+## Illustration
 
 ![Php Server Monitor on DSM 6.x](https://i.imgur.com/tDQYsYR.png)
 
