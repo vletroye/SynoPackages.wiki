@@ -24,7 +24,7 @@ This was not the case with DSM 6.x and older versions as installation scripts we
 
 > None of these workarounds are totally secure... So use them at your own risk.
 
-# Install with a sudoer account:
+### Install with a sudoer account:
 
 The only steps which require root access are the creation/deletion of a link under nginx's config folder. Indeed, no need to actually copy the config file there; it can be kept in the target deployment folder of the package. Concretely:
 
@@ -50,7 +50,7 @@ And now, respectively in your postinst and preuninst scripts, you can link (sudo
 
 See [MODS Sample - Simple CGI 7.x](MODS-Sample-Simple-CGI-7.x) for illustration purpose.
 
-# Install via a SSH console:
+### Install via a SSH console:
 
 With this technique, the internal system account running the installation doesn't need to be a sudoer. The idea is simple: execute the commands via a SSH console running with an administrator account (which is be definition a sudoer).
 
