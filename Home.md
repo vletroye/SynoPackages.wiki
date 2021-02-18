@@ -12,3 +12,11 @@ If you want to start your own package from a sample, I suggest to look at "[MODS
 As Packages for DSM 6.x and older are not supported anymore by DSM 7.x, I have created two lists:
 1. [Packages for DSM 6.x](DSM-6.x) (and older)
 2. [Packages for DSM 7.x](DSM-7.x)
+
+***
+
+Many Packages are using a "CGI router". This is a trick used to run php scripts (web pages) without any dependency on the Synology Web Station and the [Package Init_3rdparty](https://www.cphub.net/?p=init3p) (A package enabling applications to run php scripts outside the root web folder). While Init_3rdparty runs the php scripts as 'root', my CGI router runs them as 'http'.
+
+My CGI router is based on a post of [Rob Van Aarle](http://www.robvanaarle.com/blog/2014/08/embedded-php-app-without-dependencies-for-synology-nas/): the idea is to use the command 'php-cgi' to execute all php pages instead of 'php-fpm'. For that purpose, Rob wrote a central cgi (a bash script) that handles all requests to any php page in the same folder. Redirecting all requests for php pages to that central cgi is made with an .htaccess file when using apache or with a config file when using nginx (the default since DSM 6.x). The cgi script retrieves the name of the requested pages and executes them with 'php-cgi'.
+
+In order to use my CGI router, the packages have to link a config file under the nginx etc/conf/ folder during installation. This requires root access. It was not an issue with DSM 6.x and older as the Packages were installed as root per default. But since DSM 7.x, Packages are installed with their own technical account. But there are workarounds (See DSM-7.x)
