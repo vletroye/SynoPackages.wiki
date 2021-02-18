@@ -1,4 +1,4 @@
-# About this Repository
+### About this Repository
 
 This Repository contains a list of "Package Folders" that I have created for my own purpose:
 * by modifying existing Synology Packages (Ex.: 'MODS SSPKS' which is a modification of [Julien Del-Piccolo](http://www.jdel.org/)'s [Simple SPK Server](https://github.com/jdel/sspks/))
@@ -17,7 +17,7 @@ As Packages for DSM 6.x and older are not supported anymore by DSM 7.x, I have c
 
 ***
 
-# About CGI Routers
+### About CGI Routers
 
 Most of my Packages are using a "CGI router". This is a trick used to run php scripts (web pages) without any dependency on the [Synology Web Station](https://www.synology.com/en-global/dsm/packages/WebStation) and the [Package Init_3rdparty](https://www.cphub.net/?p=init3p) (A package enabling applications to run php scripts outside the root web folder). While Init_3rdparty runs the php scripts as 'root', my CGI router runs them as 'http'.
 
