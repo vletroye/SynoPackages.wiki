@@ -1,4 +1,4 @@
-# Description
+## Description
 
 This is a Package for Synology created with '[Mods Packager](https://github.com/vletroye/Mods)'.
 
@@ -12,7 +12,7 @@ It contains 4 items:
 * Advanced CGI DSM Check: this is going to call a page index.html via the 'webmanager'. The call will be redirected to a page enabled.html if redirection is working fine. Index.html tells the user that redirection is disabled while enabled.html tells the user that redirection is working fine.
 * Advanced CGI WEB Check: this is going to call a page index.html via the 'webstation'. The call will be redirected to a page enabled.html if redirection is working fine. Index.html tells the user that redirection is disabled while enabled.html tells the user that redirection is working fine.
 
-# Notice
+## Notice
 
 1. The package of Rob was made for DSM < 6.x, which was running apache as a web server. Since DSM 6.x, Synology has replaced apache with nginx. As a consequence, htaccess doesn't work anymore. To implement the idea of Rob with a DSM >= 6.x, I had to use conf files for nginx instead of htaccess
 2. For illustration purpose, my package is working both with apache and nginx. To test it on DSM >= 6.x, simply define apache as default web server in the Web Station (DSM Main Menu > Web Station > General Settings > HTTP back-end server = apache). Doing this, only the webstation will be using apache. The DSM will still use nginx. So, php pages accessed via the 'webmanager' will be handled by nginx while php pages accessed via the 'webstation' will be handled by apache.
@@ -27,9 +27,9 @@ It contains 4 items:
 
 The item "Advanced CGI WEB" can be tested with the webstation configured either to use nginx or to use apache.
 
-# Making of
+## Making of
 
-## .htaccess for apache
+### .htaccess for apache
 
 To support apache, the package comes with a very simple .htaccess file:
 
@@ -56,7 +56,7 @@ You can see the rule to rewrite index.html into enabled.html. This is how one ca
 
 You can next see that all exsiting php pages are passed to a script router.cgi as suggested by Rob. What's important here is the flag QSA to pass the query string and the original URL to the script.
 
-## conf file for nginx - DSM 
+### conf file for nginx - DSM 
 
 As said above, the 'webmanager' (DSM) is using nginx. Its config is located in /etc/nginx/nginx.conf
 In that config, one can see that the webmanager, which has its own server config obviously, is including conf files like /usr/syno/share/nginx/conf.d/dsm.*.conf
@@ -112,7 +112,7 @@ With the flag 'last' on the directive 'rewrite', nginx will continue and match t
 
 The installation script of the package will add a symbolic link on that file dsm.cgi.conf into /usr/syno/share/nginx/conf.d/dsm.<package>.conf. This is how the DSM will be instructed to rediret all php pages inthe package to the script router.cgi which will be executed by the command 'synoscgi' (usr/syno/sbin/synoscgi).
 
-## conf file for nginx - WEB 
+### conf file for nginx - WEB 
 
 The 'webstation' can also use nginx, depending what is configured via DSM MAin Menu > Web Station > General Settings.
 Its config is then also located in /etc/nginx/nginx.conf
@@ -154,7 +154,7 @@ As there is not handling of the cgi scripts in the parent block, I have no choic
 
 The installation script of the package will add a symbolic link on that file www.cgi.conf into /usr/syno/share/nginx/conf.d/www.<package>.conf. It will also create a symbolic link in the web root on the package.
 
-## Router CGI
+### Router CGI
 
 Here is the script used as router.cgi
 
@@ -192,7 +192,7 @@ for php7.3, use this instead of /usr/local/bin/php56-cgi :
 /usr/local/bin/php73-cgi -c /usr/local/etc/php73/cli/php.ini -d open_basedir=none $SCRIPT_FILENAME $SCRIPT_PARAMETERS 2>&1
 ```
 
-## Installation Scripts
+### Installation Scripts
 
 As said above, package's installation script is creating various symbolic links and replacing the tag @MODS_CGI@ in the conf file for nginx. It is also restarting nginx to take the new conf files into account.
 
@@ -284,13 +284,13 @@ rm -f "/var/services/web/$SYNOPKG_PKGNAME"_Site
 exit 0
 ```
 
-# Illustration
+## Illustration
 
 ![Execute php pages via a cgi script](https://i.imgur.com/B8KEmCT.png)
 
-# Known issues
+## Known issues
 
-## script is downloaded instead of being executed
+### script is downloaded instead of being executed
 
 If your page is downloaded when you want to open it, 
 
