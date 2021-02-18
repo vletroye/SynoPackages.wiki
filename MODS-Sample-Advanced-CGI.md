@@ -56,7 +56,7 @@ You can see the rule to rewrite index.html into enabled.html. This is how one ca
 
 You can next see that all exsiting php pages are passed to a script router.cgi as suggested by Rob. What's important here is the flag QSA to pass the query string and the original URL to the script.
 
-### Confing file for nginx
+### Config file for nginx (DSM)
 
 As said above, the 'webmanager' (DSM) is using nginx. Its config is located in /etc/nginx/nginx.conf
 In that config, one can see that the webmanager, which has its own server config obviously, is including conf files like /usr/syno/share/nginx/conf.d/dsm.*.conf
@@ -112,7 +112,7 @@ With the flag 'last' on the directive 'rewrite', nginx will continue and match t
 
 The installation script of the package will add a symbolic link on that file dsm.cgi.conf into /usr/syno/share/nginx/conf.d/dsm.<package>.conf. This is how the DSM will be instructed to rediret all php pages inthe package to the script router.cgi which will be executed by the command 'synoscgi' (usr/syno/sbin/synoscgi).
 
-### conf file for nginx - WEB 
+### Config file for nginx (WEB)
 
 The 'webstation' can also use nginx, depending what is configured via DSM MAin Menu > Web Station > General Settings.
 Its config is then also located in /etc/nginx/nginx.conf
