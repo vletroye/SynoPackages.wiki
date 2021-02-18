@@ -1,1 +1,21 @@
-Coming Soon
+This is the list of Package Folders supported by DSM 6.x and older
+
+* [MODS ACPI On Lan]([MODS-ACPI-On-Lan)
+* [MODS Browser]
+* [MODS Daikin Control]
+* [MODS Dummy]
+* [MODS Filebot Runner]
+* [MODS GateOne]
+* [MODS Package Capture]
+* [MODS Package Manager]
+* [MODS phpMyHue]
+* [MODS PHProxy]
+* [MODS Sample Advanced CGI]
+* [MODS Sample Basic CGI]
+* [MODS Sample Basic Urls]
+* [MODS Sample Simple Cgi]
+* [MODS Server Monitor]
+* [MODS Simple Chat]
+* [MODS Simple SPK Server]
+* [MODS SPK Tracer]
+* [MODS Web Console]
