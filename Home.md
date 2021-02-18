@@ -33,7 +33,7 @@ You install those packages **at your own risk**! I highly recommend you to test 
 
 ### Create your own packages for Synology
 
-For that purpose, you need to read the documentation of my "[Mods Packager](https://github.com/vletroye/Mods)" available [here](https://github.com/vletroye/Mods/wiki)
+For that purpose, you need to read the documentation of my "[Mods Packager](https://github.com/vletroye/Mods)" available [here](https://github.com/vletroye/Mods/wiki).
 
 But if you are looking for samples, I suggest to look:
 * at "[MODS Dummy](https://github.com/vletroye/SynoPackages/wiki/MODS-Dummy)" if you are using a DSM 6.x or lower.
