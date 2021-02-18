@@ -1,16 +1,16 @@
-# Description
+## Description
 
 This is packaging of a web application I have made to list all devices on my LAN and wake up, shutdown, restart or set them in sleep or standby mode.
 
-# Sources
+## Sources
 
 Find the source code [here](https://github.com/vletroye/SynoPackages/tree/master/MODS%20AcpiOnLan)
 
-# Notice
+## Notice
 
 Shutdown, restart, sleep and standby mode are only supported by Windows and require a service to be installed.
 
-# Making of
+## Making of
 
 ACPI On Lan is looking first for Local Synology Ethernet connections: ovs_bond0, ovs_bond1, ovs_eth0, ovs_eth1, eth1, eth2, eth3 or eth4. For each Ethernet connections found, ACPI On Lan fetches the MAC address, the IP and the IP Mask using 'ifconfig'.
 
@@ -20,12 +20,12 @@ For each device, if a hostname cannot be found using 'nmblookup', ACPI On Lan wi
 
 To "Wake Up" a device, ACPI On Lan sends a "Magic Packet" created as explained [here](https://stackoverflow.com/questions/6055293/wake-on-lan-script-that-works).
 
-# Illustration
+## Illustration
 
 ![ACPI On Lan](https://i.imgur.com/oztDSMT.png)
 
 
-# Prerequisites
+## Prerequisites
 
 Php 7.3 must be installed.
 
