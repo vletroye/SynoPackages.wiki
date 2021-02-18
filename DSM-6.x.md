@@ -23,7 +23,7 @@ The following ones are for illustration purpose only:
 * [MODS Sample - Basic CGI](MODS-Sample-Basic-CGI): a Package to call a cgi (shell) executing a php script.
 * [MODS Sample - Advanced CGI](MODS-Sample-Advanced-CGI): a website calling php and html pages with a cgi router.
 * [MODS Sample - Ajax CGI]: a web page using Ajax to call php scripts.
-* [MODS Sample - Simple Cgi](MODS-Sample-Simple-Cgi): a demo (html, php, ajax) based on [banago's php website](https://github.com/banago/simple-php-website/wiki) with a cgi router.
+* [MODS Sample - Simple CGI](MODS-Sample-Simple-Cgi): a demo (html, php, ajax) based on [banago's php website](https://github.com/banago/simple-php-website/wiki) with a cgi router.
 * [MODS Sample - Various]: a package illustrating how to run shells scripts, open url, open php pages with Init_3rdparty and apache.
 * [MODS SPK Tracer](MODS-SPK-Tracer): a package logging a lot of info, for tracing purpose, during its own installation/upgrade/uninstallation.
 
