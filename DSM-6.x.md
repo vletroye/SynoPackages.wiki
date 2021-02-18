@@ -1,6 +1,6 @@
 This is the list of Package Folders supported by DSM 6.x and older
 
-* [MODS ACPI On Lan]([MODS-ACPI-On-Lan)
+* [MODS ACPI On Lan](MODS-ACPI-On-Lan)
 * [MODS Browser]
 * [MODS Daikin Control]
 * [MODS Dummy]
