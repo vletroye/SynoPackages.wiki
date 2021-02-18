@@ -1,8 +1,8 @@
-# Description
+## Description
 
 This is a MODS packaging of PHPRoxy, a web based proxy initially developed by [whitefyre](http://phproxy.github.io/) and maintained now [https://github.com/PHProxy](here).
 
-# Notice
+## Notice
 
 Read the details on the original website
 * PHP version > 5
@@ -11,11 +11,11 @@ Read the details on the original website
 * Zlib for output compression
 * file_uploads turned On for HTTP file uploads.
 
-# Making of
+## Making of
 
 This package depends on the Synology package "Init 3rdparty" to run. This one is available on the repository https://www.cphub.net
 
-# Illustration
+## Illustration
 
 ![](https://i.imgur.com/MhrZFzJ.png)
 
