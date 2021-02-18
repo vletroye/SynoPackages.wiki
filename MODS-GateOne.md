@@ -1,4 +1,4 @@
-# Description
+## Description
 
 This is a repackaging of [GateOne](https://synocommunity.com/package/gateone) for Synology created with '[Mods Packager](https://github.com/vletroye/Mods)'. 
 
@@ -6,11 +6,11 @@ The official Package of GateOne was not working anymore with DSM 6.x as you can 
 
 I did download and customize M4tt075's package to open GateOne in a DSM iFrame instead of opening it in a new window. Obviously, it's still possible to access it on its own administration port! 
 
-# Sources
+## Sources
 
 Find the source code [here](https://github.com/vletroye/SynoPackages/tree/master/MODS%20GateOne)
 
-# Notice
+## Notice
 
 Embedding Gate One in a DSM iFrame didn't work out of the box. I had to open a page doing a redirection to the administration url. 
 
@@ -26,7 +26,7 @@ I have also added an installation Wizard to configure
 * the default port to be used by GateOne to connect to SSH
 * the default user to be used by GateOne to connect to SSH
 
-# Making of
+## Making of
 
 I have customized the "service-setup" file of GateOne (containing the shell scripts to be run at the various installation/upgrade/uninstallation steps)
 
@@ -44,13 +44,13 @@ To open Gate One in a DSM iFrame, it was not sufficient to make the item "embedd
 
 To not depend on the WebStation and the package Init_3rdparty, I have created a cgi script as illustrated in the package [MODS Sample Basic CGI](https://github.com/vletroye/SynoPackages/wiki/MODS-Sample---Basic-CGI).
 
-# Illustration
+## Illustration
 
 ![Gate One on DSM 6.x](https://i.imgur.com/Gh5vUuH.png)
 
 ![Gate One executing shell commands](https://i.imgur.com/Yd8OZrt.png)
 
-# Known issues
+## Known issues
 
 If GateOne does not run successfully the first time you open it windowed, use the context menu "Open in new window" and log in. Later, opening it windowed should work (I still don't know why but this happened to me).
 
