@@ -1,6 +1,7 @@
 This is the list of Package Folders supported by DSM 6.x and older.
 
-The following ones are real applications:
+## Real applications
+
 * [MODS GateOne](MODS-GateOne): an excellent Web SSH console for Synology.
 * [MODS Simple SPK Server](MODS-Simple-SPK-Server): a Web Server to host Synology Packages.
 * [MODS Web Console](MODS-Web-Console): a simple and limited Web shell console.
@@ -18,7 +19,8 @@ The following ones are real applications:
 * [MODS phpMyAdmin 4.9.1]: the version 4.9.1 of phpMyAdmin for Synology
 * [MODS phpMyAdmin 5.0.2]: the version 5.0.2 of phpMyAdmin for Synology
 
-The following ones are for illustration purpose only:
+## For illustration purpose only
+
 * [MODS Dummy](MODS-Dummy): a basic Synology Package running the command 'phpinfo'.
 * [MODS Sample - Basic Urls](MODS-Sample-Basic-Urls): a Package to open an URL in a DSM Window (iFrame).
 * [MODS Sample - Basic CGI](MODS-Sample-Basic-CGI): a Package to call a cgi (shell) executing a php script.
@@ -28,7 +30,8 @@ The following ones are for illustration purpose only:
 * [MODS Sample - Various]: a package illustrating how to run shells scripts, open url, open php pages with Init_3rdparty and apache.
 * [MODS SPK Tracer](MODS-SPK-Tracer): a package logging a lot of info, for tracing purpose, during its own installation/upgrade/uninstallation.
 
-The following ones are drafts **to not be used**:
+## Drafts **not be used**
+
 * [MODS PHProxy]
 * [MODS Flex TV Emb]: a packaging of [Flex TV](https://github.com/d8ahazard/FlexTV/wiki/Introduction) displayed in a DSM window.
 * [MODS Flex TV]: a packaging of [Flex TV](https://github.com/d8ahazard/FlexTV/wiki/Introduction) displayed in its own tab.
