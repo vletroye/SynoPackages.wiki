@@ -34,7 +34,7 @@ The only steps which require root access are the creation/deletion of a link und
 
 1. Connect onto your NAS via SSH (using e.g. the Putty console) as administrator
 2. Create a sudo file (the name does not matter): sudo vi /etc/sudoers.d/ModsPackager
-3. Grant access rights on the commands ln and unlink, without having to type a password, with this: ModsPackager ALL=(ALL) NOPASSWD:/bin/ln,/bin/unlink
+3. Grant access rights on the commands ln and unlink, without having to type a password, with this: ModsPackager ALL=(ALL) NOPASSWD: /bin/ln, /bin/unlink
 4. Save the file (with :x!)
 
 > Notice that you should really be careful as any error in that file will prevent you to log in anymore:  DANGER !!! That's why it is usually highly recommended to use the command 'visudo' to edit such files (it checks the syntax before saving changes)... Unfortunately, this command is not available on Synology.
@@ -50,5 +50,4 @@ Next, configure your Package with a "privilege" file (/conf/privilege) containin
 }
 ```
 
-And now, respectively in your postinst and preuninst scripts, you can link and unlink your config file under _/usr/syno/share/nginx/conf.d/_.
-
+And now, respectively in your postinst and preuninst scripts, you can link (sudo ln -s) and unlink (sudo unlink) your config file under _/usr/syno/share/nginx/conf.d/_.
