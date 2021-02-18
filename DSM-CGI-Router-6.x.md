@@ -48,3 +48,82 @@ cmd73=(/usr/local/bin/php73-cgi -c /usr/local/etc/php73/cli/php.ini -d open_base
 cmd74=(/usr/local/bin/php74-cgi -c /usr/local/etc/php74/cli/php.ini -d open_basedir=none "$SCRIPT_FILENAME" "$SCRIPT_PARAMETERS" 2>&1)
 ```
 
+See [MODS Sample - Basic CGI](MODS-Sample-Basic-CGI) for illustration purpose
+
+***
+
+### Advanced version
+
+With the Advanced version all calls to any php pages under the package deployment folder are redirected to a central CGI.
+
+**In the past, when only apache was available** as http backend server on Synology, the redirection was done using an .htaccess file:
+
+```bash
+# Turn on rewrite engine.
+RewriteEngine on
+
+DirectoryIndex index.html
+ErrorDocument 500 "<center>Oups.... that page couldn't be executed.</center>"
+ErrorDocument 404 "<center>Oups.... that page couldn't be found.</center>"
+
+RewriteRule (.*)/index.html $1/enabled.html [L,QSA]
+
+# Rewrite existing php files to the router script.
+# Apache on the Synology NAS automatically redirects url
+# containing '../' to the corresponding real path, before
+# the router script is executed, so it's impossible to
+# execute system files.
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(.*\.php)$ router.cgi [PT,L,QSA,NE]
+```
+
+**Since nginx is available on Synology**, the redirection is done with a config file which must be made available under _/usr/syno/share/nginx/conf.d/_
+
+This config file must declare the package as a new website (location) and call the CGI to process any request to html or php pages. Here is such a config file:
+
+```bash
+location ~ ^/webman/3rdparty/@MODS_CGI@/.*\.html {
+  root /usr/syno/synoman;
+  rewrite .*\.html /webman/3rdparty/@MODS_CGI@/enabled.html break;
+}
+location ~ ^/webman/3rdparty/@MODS_CGI@/.*\.php {
+  root /usr/syno/synoman;
+  include scgi_params;
+  rewrite .*\.php /webman/3rdparty/@MODS_CGI@/router.cgi break;
+  scgi_pass synoscgi;
+}
+```
+
+In this config file, @MODS_CGI@ must be replaced by the name of the package, during its installation (I.e.: by the "postinst" script of the package), with, e.g. (assuming that the confgi file is name dsm.\<package\>.conf):
+
+```bash
+sed -i -e "s|@MODS_CGI@|$SYNOPKG_PKGNAME|g" "/usr/syno/share/nginx/conf.d/dsm.$SYNOPKG_PKGNAME.conf"
+```
+
+
+The CGI scripts look like this:
+```bash
+#!/bin/sh
+
+if [ "$REQUEST_URI" == "$SCRIPT_NAME" ]; then
+  echo -e "HTTP/1.1 200 OK\n\n"
+else
+  # Set redirect_status to 1 to get php cgi working.
+  REDIRECT_STATUS=1 export REDIRECT_STATUS
+  
+  # Fix several $_SERVER globals.
+  PHP_SELF=$REQUEST_URI export PHP_SELF
+  SCRIPT_NAME=$REQUEST_URI export SCRIPT_NAME
+  
+  # Generate the request url without the Query String parameters
+  SCRIPT_FILENAME=$DOCUMENT_ROOT${REQUEST_URI%\?$QUERY_STRING}
+
+  # Prepare the Query String parameters
+  SCRIPT_PARAMETERS=${QUERY_STRING//[&]/ }
+
+  SCRIPT_FILENAME=`realpath $SCRIPT_FILENAME` export SCRIPT_FILENAME
+  
+  cmd=(/usr/local/bin/php73-cgi -c /usr/local/etc/php73/cli/php.ini -d open_basedir=none "$SCRIPT_FILENAME" "$SCRIPT_PARAMETERS")
+  "${cmd[@]}" 2>&1
+fi
+```
