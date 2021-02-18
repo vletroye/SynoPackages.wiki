@@ -1,14 +1,14 @@
-# Description
+## Description
 
 This Package contains one 'WebApp' which can **Capture a Package** and download it after its installation on your Synology. This can be useful if you want to study how an SPK is done, or modify it, but can't download it from its SPK server.
 
 **Use this package at your own risk !**
 
-# Sources
+## Sources
 
 Find the source code [here](https://github.com/vletroye/SynoPackages/tree/master/MODS%20Package%20Capture)
 
-# Notice
+## Notice
 
 This Package is based on findings published [here](http://www.beatificabytes.be/how-to-capture-a-synology-package-during-installation/) and updated [here](http://www.beatificabytes.be/capture-a-synology-package-during-installation/).
 
@@ -20,7 +20,7 @@ As soon as expanded, @SYNOPKG_DOWNLOAD_[PackageName] is deleted (and as soon as 
 
 Finally 'MODS Capture Package' download locally the file @SYNOPKG_DOWNLOAD_[PackageName] renamed into [PackageName].spk
 
-# Making of
+## Making of
 
 'MODS Capture Package' is a 'WebApp' running in a DSM iframe (I.e.: a set of html and/or php pages). It uses the 'router.cgi' trick described [here](https://github.com/vletroye/SynoPackages/wiki/MODS-Sample---Basic-CGI) to not depend on the 'Init_3rdparty' Package usually required to run a 'WebApp' from the DSM.
 
@@ -28,7 +28,7 @@ Finally 'MODS Capture Package' download locally the file @SYNOPKG_DOWNLOAD_[Pack
 * services.php: it is the back end part, running shell scripts to do the actual capture.
 * index.php: it is the front end, based on Jquery and doing ajax calls to the back end.
 
-## index.php
+### index.php
 
 The front end displays:
 * a listbox with the various volumes where a @tmp folder exists and 
@@ -43,14 +43,14 @@ Once the capture is completed server side, the download starts and the modal pop
 
 The download is based on the jquery plugin of [John Culviner](http://johnculviner.com/jquery-file-download-plugin-for-ajax-like-feature-rich-file-downloads).
 
-## services.php
+### services.php
 
 The back end offers three services: one to start the capture, one to cancel it and one to (re)download the last captured spk.
 
-### Cancel
+*$Cancel**
 When the service is called to cancel the capture, it simply creates two files named 'stop' and 'cancel' into the folder folder/volume[i]/@tmp/SynoCapture/
 
-### Capture
+**Capture**
 When the service is called to capture a package during its installation, it runs in the background a shell script which loops until file named 'stop' is found in the folder/volume[i]/@tmp/SynoCapture/
 
 During that loop, the shell script creates a hard copy of any file found in /volume[i]/@tmp/@synopkg/@download/
@@ -69,7 +69,7 @@ As soon as a file 'stop' is found by the the service, it also ends its monitorin
 This Package has been generated with '[Mods Packager](https://github.com/vletroye/Mods)'.
 It illustrates how an application based on php and shell scripts can be run on Synology, in a DSM iframe.
 
-# Known Issues
+## Known Issues
 
 When used within a DSM access via https, the download of the captured package can failed with an error ERR_HTTP2_PROTOCOL_ERROR. In such a case, you can use the link to recover the package. The problem is usually due to the option "enable HTTP/2" in the Control Panel > Network > DSM Settings.
 ![HTTP/2 options in DSM](https://i.imgur.com/nNMfzL8.png)
