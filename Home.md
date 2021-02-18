@@ -12,8 +12,6 @@ As Packages for DSM 6.x and older are not supported anymore by DSM 7.x, I have c
 1. [Packages for DSM 6.x](DSM-6.x) (and older)
 2. [Packages for DSM 7.x](DSM-7.x)
 
-***
-
 ## Install those Packages
 
 You can download the Package Folders, which contains also the spk files... But those are theoretically also published on my own '_**SPK server**_' available [here](https://olympe.letroye.be/sspks/)
@@ -29,8 +27,6 @@ You install those packages **at your own risk**! I highly recommend you to test 
   * [DSM 6.x](https://www.wundertech.net/how-to-setup-a-synology-dsm-virtual-machine-vdsm/)
   * [DSM 7.x](https://www.wundertech.net/install-synologys-dsm-7-0-beta-as-a-virtual-machine/)
 
-***
-
 ## Create your own packages for Synology
 
 For that purpose, you need to read the documentation of my "[Mods Packager](https://github.com/vletroye/Mods)" available [here](https://github.com/vletroye/Mods/wiki).
@@ -38,9 +34,6 @@ For that purpose, you need to read the documentation of my "[Mods Packager](http
 But if you are looking for samples, I suggest to look:
 * at "[MODS Dummy](https://github.com/vletroye/SynoPackages/wiki/MODS-Dummy)" if you are using a DSM 6.x or lower.
 * at "[MODS Dummy 7.x](https://github.com/vletroye/SynoPackages/wiki/MODS-Dummy-7.x)" if you are using a DSM 7.x.
-
-
-***
 
 ## About CGI Routers
 
