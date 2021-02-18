@@ -1,6 +1,6 @@
 ### About this Repository
 
-This Repository contains a list of "Package Folders" that I have created for my own purpose:
+This Repository contains a list of folders with "Package Sources" for Synology. I have created those for my own purpose:
 * by modifying existing Synology Packages (Ex.: 'MODS SSPKS' which is a modification of [Julien Del-Piccolo](http://www.jdel.org/)'s [Simple SPK Server](https://github.com/jdel/sspks/))
 * by creating my own Packages (Ex.: 'MODS Package Manager' which is a package to help in moving packages from a volume to another)
 * by packaging existing applications (Ex.: 'MODS Server Monitor' is a package to deploy [Php Server Monitor](https://www.phpservermonitor.org) on Synology)
@@ -20,6 +20,10 @@ As Packages for DSM 6.x and older are not supported anymore by DSM 7.x, I have c
 You can download the Package Folders, which contains also the spk files... But those are theoretically also published on my own '_**SPK server**_' available [here](https://olympe.letroye.be/sspks/)
 
 > Add https://olympe.letroye.be/sspks/ into the Package Sources of Package Center's settings.
+
+You install those packages **at your own risk**! I highly recommend you to test them in a Virtual Synology first:
+* Either a DSM 6.2.2 on a [virtual DS918](https://www.beatificabytes.be/setup-dsm-6-2-2-in-a-virtual-synology-ds918-using-vmware/)
+* Or a DSM 6.2.2 on a [virtual DS3617xs](https://www.beatificabytes.be/setup-dsm-6-2-2-in-a-virtual-synology-ds3617xs-using-vmware/)
 
 ***
 
