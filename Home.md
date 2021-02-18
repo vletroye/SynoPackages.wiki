@@ -21,9 +21,14 @@ You can download the Package Folders, which contains also the spk files... But t
 
 > Add https://olympe.letroye.be/sspks/ into the Package Sources of Package Center's settings.
 
-You install those packages **at your own risk**! I highly recommend you to test them in a Virtual Synology first:
+You install those packages **at your own risk**! I highly recommend you to test them in a Virtual DSM first:
+1. Using [Xpenology](https://xpenology.org/) in VMWare
 * Either a DSM 6.2.2 on a [virtual DS918](https://www.beatificabytes.be/setup-dsm-6-2-2-in-a-virtual-synology-ds918-using-vmware/)
 * Or a DSM 6.2.2 on a [virtual DS3617xs](https://www.beatificabytes.be/setup-dsm-6-2-2-in-a-virtual-synology-ds3617xs-using-vmware/)
+* NB: DSM 7.x will probably never be supported
+2. Using DSM Virtual Machine
+* [DSM 6.x](https://www.wundertech.net/how-to-setup-a-synology-dsm-virtual-machine-vdsm/)
+* [DSM 7.x](https://www.wundertech.net/install-synologys-dsm-7-0-beta-as-a-virtual-machine/)
 
 ***
 
