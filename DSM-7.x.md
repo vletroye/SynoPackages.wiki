@@ -15,3 +15,10 @@ This is the list of Package Folders supported by DSM 7.x
 
 ## Drafts **not be used**
 * None yet
+
+
+## CGI Router
+
+Several of these Packages are using a "CGI router". This is a trick used to run php scripts (web pages) without any dependency on the [Synology Web Station](https://www.synology.com/en-global/dsm/packages/WebStation) and the [Package Init_3rdparty](https://www.cphub.net/?p=init3p) (A package enabling applications to run php scripts outside the root web folder - not supported on DSM 7.x).
+
+See details about CGI Routers for DSM 7.x [here](DSM-CGI-Router-7.x).
