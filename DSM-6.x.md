@@ -35,3 +35,9 @@ This is the list of Package Folders supported by DSM 6.x and older.
 * [MODS PHProxy]
 * [MODS Flex TV Emb]: a packaging of [Flex TV](https://github.com/d8ahazard/FlexTV/wiki/Introduction) displayed in a DSM window.
 * [MODS Flex TV]: a packaging of [Flex TV](https://github.com/d8ahazard/FlexTV/wiki/Introduction) displayed in its own tab.
+
+## CGI Router
+
+Several of these Packages are using a "CGI router". This is a trick used to run php scripts (web pages) without any dependency on the [Synology Web Station](https://www.synology.com/en-global/dsm/packages/WebStation) and the [Package Init_3rdparty](https://www.cphub.net/?p=init3p) (A package enabling applications to run php scripts outside the root web folder).
+
+See details about CGI Routers for DSM 6.x [here](DSM-CGI-Router-6.x).
