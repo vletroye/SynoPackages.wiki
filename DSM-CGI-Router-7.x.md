@@ -1,6 +1,6 @@
 ## Principle
 
-The principle is the very same for DSM 7.x as for DSM 6.x. Read therefore the details [here](DSM-CGI-Router-6.x)).
+The principle is the very same for DSM 7.x as for DSM 6.x. Read therefore the details [here](DSM-CGI-Router-6.x).
 
 ## Simple version
 
