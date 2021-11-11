@@ -2,7 +2,7 @@
 
 This is a packaging of [Php Server Monitor](https://www.phpservermonitor.org/) for Synology created with '[Mods Packager](https://github.com/vletroye/Mods)'.
 
-This package comes with a WIZARDUI which prompt the user to collect parameters required to create a database for php Server Monitor. It comes therefore also with installation scripts that create this database.
+This package comes with a WIZARDUI which prompt the user to collect parameters required to create a database for php Server Monitor. It comes therefore also with installation scripts that create this database. It also support nping, which does not require root access but must be installed via [ipkg or opkg](https://community.synology.com/enu/forum/10/post/127148).
 
 Php Server Monitor can be opened in a DSM iFrame (by default) or in a new window.
 
@@ -25,12 +25,15 @@ Php Server Monitor was using a path without the page name 'index.php' (Ex.= http
 
 Also, to not depend on the package Init_3rdparty usually required to run php pages outside the default web root, I am using the technique described [here](https://github.com/vletroye/SynoPackages/wiki/MODS-Advanced-Test-CGI).
 
+Take note that the default DB port of MariaDB, on Synology, is 3307 while the default port of mySQL is 2206. My package is configured to use MariaDB and its port 3307 by default.
+
 Finally, note that when Server Monitor will run for the first time, it could fail to find the MySQL Drivers for PHP. This is because the adhoc extension is possibly not loaded by php. My CGI router is using the /etc/php/php.ini file. Open that file and check that you see find this: extension = pdo_mysql.so
 Once /etc/php/php.ini updated, execute in a ssh: sudo synoservicecfg --reload nginx
 
 If you want Php Server Monitor to auto-update, create a "Scheduled Task" > "User-Defined Script" in the "Control Panel" > "Task Scheduler". Run it, e.g. every 15'. In the "Task Settings", use the command: 
 > /usr/local/bin/php73 /var/packages/MODS_ServerMonitor/target/ui/cron/status.cron.php
 
+phpServer Monitor offers three methods to test that a target is "online". Access on a web page (GET, POST, UPDATE, ... on a URL), connection on a service (an IP and a port) and ping (on an IP v4 or v6). Unfortunately, on Synology, one has to be granted root access in order to run ping. To workaround that constraint, my package is using nping if this one is installed in /opt/bin. It's really easy to install using [ipkg or opkg](https://medium.com/@yehia2amer/how-to-install-a-package-manager-on-a-synology-nas-router-ipkg-opkg-c620890e4c77).
 
 ## Making of
 
@@ -174,6 +177,11 @@ NB. For some reasons, with my current version of DSM, I may not have several 'pa
 You can watch this [video](https://www.youtube.com/watch?v=piZYAfuG960) which illustrates the how-to here under.
 
 <To de done>
+
+## Known issue
+
+I noticed that sometimes, the Wizard does not show when installing the package from my own SSPKS server. 
+Solution: download the package and do a "manual install".
 
 ## Illustration
 
