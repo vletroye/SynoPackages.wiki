@@ -52,7 +52,7 @@ See [MODS Sample - Simple CGI 7.x](MODS-Sample-Simple-CGI-7.x) for illustration 
 
 ### Install via a SSH console:
 
-With this technique, the internal system account running the installation doesn't need to be a sudoer. The idea is simple: execute the commands via a SSH console running with an administrator account (which is be definition a sudoer).
+With this technique, the internal system account running the installation doesn't need to be a sudoer. The idea is simple: execute the commands via a SSH console running with an administrator account (which is by definition a sudoer).
 
 To implement this idea, an installation wizard must prompt the user for an administrator account and password. Next, the installation scripts can use those credentials to open a SSH connection and execute any provided commands or scripts. The easiest way to execute commands via SSH being to use a php scripts and the ssh2.so module. Here is a shell script function for illustration purpose:
 
