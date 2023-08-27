@@ -4,7 +4,7 @@ This is a packaging of a fake application to illustrates the most basic paramete
 
 # Sources
 
-Find the source code [here](https://github.com/vletroye/SynoPackages/tree/master/DSM%207x/MODS%20Dummy%207.x)
+Find the source code [here](https://github.com/vletroye/SynoPackages/tree/master/DSM%207.x/MODS%20Dummy%207.x)
 
 # Notice
 
